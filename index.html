@@ -545,6 +545,15 @@
       applyingRemoteState = false;
       if (currentUser) currentUser = state.users.find(u => u.id === currentUser.id) || currentUser;
     }
+    async function fetchWithTimeout(url, options = {}, timeout = 4500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeout);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
     async function pullFirebaseCloud() {
       if (state.pendingSync) return pushFirebaseCloud("مزامنة العمليات المعلقة");
       try {
@@ -609,7 +618,7 @@
       if (state.pendingSync) return pushCentral("مزامنة العمليات المعلقة");
       try {
         const wasAvailable = centralAvailable;
-        const res = await fetch(`${apiBase()}/state`, { headers: centralHeaders() });
+        const res = await fetchWithTimeout(`${apiBase()}/state`, { headers: centralHeaders() });
         if (!res.ok) { centralAvailable = false; return false; }
         centralAvailable = true;
         const remote = await res.json();
@@ -649,7 +658,7 @@
       if (useFirebaseCloud()) return pushFirebaseCloud(action);
       if (!state.settings.centralSync || !state.settings.apiUrl) return false;
       try {
-        const res = await fetch(`${apiBase()}/state`, {
+        const res = await fetchWithTimeout(`${apiBase()}/state`, {
           method: "PUT",
           headers: centralHeaders({ "content-type": "application/json", "x-plasma-revision": String(state.revision - 1) }),
           body: JSON.stringify({ ...state, lastAction: action || "" })
@@ -663,7 +672,7 @@
           return true;
         } else if (res.status === 409) {
           const localPending = structuredClone(state);
-          const latest = await fetch(`${apiBase()}/state`, { headers: centralHeaders() });
+          const latest = await fetchWithTimeout(`${apiBase()}/state`, { headers: centralHeaders() });
           if (latest.ok) {
             const remote = await latest.json();
             state = { ...defaults, ...remote, settings: normalizeSettings(remote.settings) };
@@ -841,7 +850,7 @@
       bindPasswordEyes();
       if (mode === "login") $("#loginForm").onsubmit = async e => {
         e.preventDefault();
-        await pullCentral();
+        pullCentral();
         const username = $("#loginUser").value.trim();
         const password = normalizeDigits($("#loginPass").value.trim());
         const u = state.users.find(x => x.username === username);
@@ -1799,7 +1808,7 @@
       $("#importOldLink").disabled = true;
       $("#importOldLink").textContent = "جاري الاستيراد...";
       try {
-        const res = await fetch(`${base}/state?from=plasma-migration&t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetchWithTimeout(`${base}/state?from=plasma-migration&t=${Date.now()}`, { cache: "no-store" }, 9000);
         if (!res.ok) throw new Error("bad-response");
         const oldState = await res.json();
         if (!hasUsefulData(oldState)) {
