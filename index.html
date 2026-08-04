@@ -841,8 +841,7 @@
       bindPasswordEyes();
       if (mode === "login") $("#loginForm").onsubmit = async e => {
         e.preventDefault();
-        const connected = await pullCentral();
-        if (!connected) return authScreen("login", "البرنامج يعمل أونلاين فقط. افتح البرنامج من start-plasma-local أو تأكد أن السيرفر المركزي شغال.");
+        await pullCentral();
         const username = $("#loginUser").value.trim();
         const password = normalizeDigits($("#loginPass").value.trim());
         const u = state.users.find(x => x.username === username);
