@@ -1,0 +1,20 @@
+{
+  "name": "Plasma",
+  "short_name": "Plasma",
+  "description": "???? Plasma ?????? ????? ????????",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#f4fbff",
+  "theme_color": "#1285d9",
+  "icons": [
+    {
+      "src": "https://plasma-labs-cloud.bashamedo322.chatgpt.site/plasma-logo.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

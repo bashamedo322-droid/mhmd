@@ -1,0 +1,1902 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <title>plasma</title>
+  <meta name="theme-color" content="#1285d9">
+  <link rel="manifest" href="manifest.webmanifest">
+  <base href="./">
+  <link rel="icon" href="https://plasma-labs-cloud.bashamedo322.chatgpt.site/plasma-logo.jpeg">
+  <style>
+    :root {
+      --brand: #1285d9;
+      --brand2: #12c4c7;
+      --ink: #17202a;
+      --muted: #667085;
+      --line: #d9e2ec;
+      --paper: rgba(255,255,255,.94);
+      --soft: #f4fbff;
+      --danger: #dc2626;
+      --ok: #16a34a;
+      --warn: #ca8a04;
+      --radius: 8px;
+      --shadow: 0 18px 48px rgba(15,23,42,.12);
+      --brand-font: "Brush Script MT", "Segoe Script", "Comic Sans MS", cursive;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      min-height: 100vh;
+      background:
+        var(--page-wash, linear-gradient(90deg, rgba(244,251,255,.92), rgba(244,251,255,.78))),
+        var(--app-bg, url("https://plasma-labs-cloud.bashamedo322.chatgpt.site/lab-background.png")) center/cover fixed;
+    }
+    button, input, select, textarea { font: inherit; }
+    button {
+      border: 0;
+      border-radius: var(--radius);
+      background: var(--brand);
+      color: white;
+      min-height: 40px;
+      padding: 10px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button:hover { filter: brightness(.96); }
+    button.ghost { background: #e8f3fb; color: var(--ink); }
+    button.danger { background: var(--danger); }
+    button.ok { background: var(--ok); }
+    button.warn { background: var(--warn); }
+    button.link { background: transparent; color: var(--brand); padding: 0; min-height: auto; }
+    button.icon { width: 42px; padding: 0; display: inline-grid; place-items: center; font-weight: 900; }
+    label { display: grid; gap: 6px; color: #344054; font-weight: 700; }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--ink);
+      padding: 10px 12px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(18,133,217,.13); }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { border-bottom: 1px solid var(--line); padding: 10px; text-align: right; vertical-align: middle; }
+    th { background: #f8fafc; color: #344054; font-size: 13px; }
+    td input { min-width: 96px; }
+    .student-name-input { min-width: 230px; }
+    .student-phone-input { min-width: 150px; direction: ltr; text-align: left; }
+    .money-input { min-width: 64px; max-width: 78px; padding: 8px 6px; text-align: center; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); }
+    .pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 5px 10px; background: #e8f3fb; color: #075985; font-size: 12px; font-weight: 800; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; background: var(--c); }
+    .alert { border-color: #fde68a; background: #fffbeb; color: #92400e; font-weight: 800; }
+    .low-row td { background: #fff7ed; }
+    .stepper { display: grid; grid-template-columns: 34px minmax(54px, 78px) 34px; gap: 5px; align-items: center; justify-content: center; }
+    .stepper .icon { width: 34px; min-height: 34px; height: 34px; }
+    .stepper input { min-width: 54px; max-width: 78px; text-align: center; padding: 8px 6px; }
+
+    .brand { text-align: center; margin-bottom: 24px; }
+    .logo-img {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 12px 32px rgba(18,133,217,.20);
+      border: 1px solid rgba(18,133,217,.22);
+    }
+    .brand-name {
+      margin: 8px 0 0;
+      font-family: var(--brand-font);
+      font-size: 42px;
+      line-height: 1;
+      color: var(--brand);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .auth-shell { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    .auth-box {
+      width: min(460px, 100%);
+      background: var(--paper);
+      border: 1px solid rgba(217,226,236,.8);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      backdrop-filter: blur(10px);
+    }
+    .auth-form { display: grid; gap: 14px; }
+    .password-wrap { position: relative; }
+    .password-wrap input { padding-left: 48px; }
+    .eye-btn {
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      width: 34px;
+      height: 30px;
+      min-height: 30px;
+      padding: 0;
+      background: #f0f9ff;
+      color: var(--brand);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      display: none;
+    }
+    .password-wrap.has-value .eye-btn { display: block; }
+    .eye-btn::before { content: ""; width: 18px; height: 12px; border: 2px solid currentColor; border-radius: 50%; display: block; margin: auto; }
+    .eye-btn::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; position: absolute; inset: 0; margin: auto; }
+    .links { display: flex; justify-content: space-between; gap: 10px; }
+    .copyright { margin-top: 18px; color: var(--muted); text-align: center; font-size: 13px; }
+
+    .splash { min-height: 100vh; display: grid; place-items: center; text-align: center; background: radial-gradient(circle at 25% 45%, rgba(18,196,199,.22), transparent 28%), radial-gradient(circle at 75% 45%, rgba(18,133,217,.22), transparent 28%), linear-gradient(135deg, rgba(236,254,255,.88), rgba(239,246,255,.86)); overflow: hidden; }
+    .splash .splash-inner { position: relative; padding: 34px 44px; animation: splashGlow 2.2s ease-in-out infinite; }
+    .splash .splash-inner::before, .splash .splash-inner::after { content: ""; position: absolute; top: 18%; bottom: 18%; width: 4px; border-radius: 999px; background: linear-gradient(180deg, transparent, rgba(18,196,199,.9), transparent); filter: blur(.4px); animation: sideLight 1.8s ease-in-out infinite; }
+    .splash .splash-inner::before { right: 0; }
+    .splash .splash-inner::after { left: 0; animation-delay: .45s; }
+    .splash .logo-img { width: 130px; height: 130px; animation: splashPulse 1.55s ease-in-out infinite; }
+    .splash .brand-name { font-size: 62px; animation: splashPulse 1.55s ease-in-out infinite; text-shadow: 0 0 18px rgba(18,133,217,.18); }
+    @keyframes splashPulse { 0%,100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(18,133,217,0)); } 50% { transform: scale(1.11); filter: drop-shadow(0 0 28px rgba(18,196,199,.55)); } }
+    @keyframes splashGlow { 0%,100% { box-shadow: 34px 0 52px -42px rgba(18,133,217,.75), -34px 0 52px -42px rgba(18,196,199,.75); } 50% { box-shadow: 48px 0 72px -36px rgba(18,133,217,.95), -48px 0 72px -36px rgba(18,196,199,.95); } }
+    @keyframes sideLight { 0%,100% { opacity: .35; transform: scaleY(.72); } 50% { opacity: 1; transform: scaleY(1.08); } }
+
+    .topbar {
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 18px;
+      background: rgba(255,255,255,.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+      direction: ltr;
+    }
+    .topbar h2 { margin: 0; font-size: 18px; direction: rtl; }
+    .left-actions { display: flex; align-items: center; gap: 10px; direction: ltr; }
+    .bell { position: relative; background: #fff7cc; color: #a16207; border: 1px solid #fde68a; }
+    .bell::before { content: ""; width: 18px; height: 17px; border: 2px solid currentColor; border-bottom: 0; border-radius: 12px 12px 6px 6px; display: block; transform: translateY(1px); }
+    .bell span { width: 23px; height: 2px; border-radius: 999px; background: currentColor; position: absolute; left: 50%; top: 27px; transform: translateX(-50%); }
+    .bell span::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; position: absolute; left: 50%; top: 3px; transform: translateX(-50%); }
+    .bell::after { content: attr(data-count); position: absolute; top: -7px; right: -7px; background: var(--danger); color: #fff; min-width: 22px; height: 22px; display: none; place-items: center; border-radius: 999px; font-size: 11px; }
+    .bell.has-unread::after { display: grid; }
+    .hamburger {
+      background: linear-gradient(180deg, #f8fcff, #e5f3fb);
+      color: var(--brand);
+      border: 1px solid #b9e3f6;
+      box-shadow: 0 8px 18px rgba(18,133,217,.16);
+      gap: 3px;
+      flex-direction: column;
+    }
+    .hamburger:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(18,133,217,.22); }
+    .hamburger span, .hamburger::before, .hamburger::after { content: ""; width: 19px; height: 2.5px; background: currentColor; border-radius: 999px; display: block; margin: 0 auto; }
+    .shell { min-height: calc(100vh - 64px); display: grid; grid-template-columns: 300px 1fr; }
+    .shell.sidebar-closed { grid-template-columns: 1fr; }
+    .sidebar { background: rgba(255,255,255,.96); border-left: 1px solid var(--line); padding: 16px; transition: transform .2s ease; position: sticky; top: 64px; height: calc(100vh - 64px); overflow: auto; align-self: start; }
+    .sidebar.closed { transform: translateX(100%); position: fixed; right: 0; top: 64px; bottom: 0; width: 300px; z-index: 12; }
+    .side-footer { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+    .nav { display: grid; gap: 8px; }
+    .nav button { background: transparent; color: var(--ink); display: flex; align-items: center; justify-content: space-between; border: 1px solid transparent; text-align: right; }
+    .nav button.active { background: #e6f8fb; border-color: #b9eef4; color: #075985; }
+    .nav .nav-label { display: inline-flex; align-items: center; gap: 8px; }
+    .count-badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--danger); color: white; font-size: 12px; font-style: normal; }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: var(--ok); margin-inline-end: 6px; }
+    .status-dot.off { background: var(--danger); }
+    .content { padding: 18px; overflow: auto; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .section-head h3 { margin: 0; font-size: 24px; }
+    .grid { display: grid; gap: 14px; }
+    .cards { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    .two { grid-template-columns: repeat(2, minmax(260px, 1fr)); }
+    .card, .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 24px rgba(15,23,42,.07);
+      padding: 16px;
+      backdrop-filter: blur(10px);
+    }
+    .card strong { display: block; font-size: 26px; margin-top: 8px; }
+    .toolbar, .form-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+    .form-row > * { flex: 1 1 170px; }
+    .table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tabs button { background: #e8f3fb; color: var(--ink); }
+    .tabs button.active { background: var(--brand); color: white; }
+    .notice-list { position: absolute; top: 62px; left: 16px; width: min(390px, calc(100vw - 32px)); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px; z-index: 40; }
+    .notice-list div { padding: 10px; border-bottom: 1px solid var(--line); }
+    .notice-list div:last-child { border-bottom: 0; }
+    .empty { padding: 28px; text-align: center; color: var(--muted); }
+    .chart { width: 100%; height: 260px; }
+    .result-card { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+    .result-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .target-flash, .target-flash td { background: #ecfeff !important; }
+    .target-flash { outline: 3px solid rgba(18,133,217,.45); outline-offset: -3px; animation: focusPulse 1.4s ease-in-out 3; }
+    @keyframes focusPulse { 0%,100% { box-shadow: 0 0 0 rgba(18,133,217,0); } 50% { box-shadow: 0 0 0 8px rgba(18,133,217,.15); } }
+    .settings-block { margin-top: 14px; }
+    .online-lock {
+      position: fixed;
+      inset: 64px 0 0 0;
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(248,250,252,.82);
+      backdrop-filter: blur(8px);
+    }
+    .online-lock .panel { width: min(520px, 100%); text-align: center; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: rgba(15,23,42,.36);
+      backdrop-filter: blur(6px);
+    }
+    .modal {
+      width: min(620px, 100%);
+      max-height: calc(100vh - 36px);
+      overflow: auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .perm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 14px 0; }
+    .perm-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; background: #f8fafc; }
+    .perm-card h4 { margin: 0 0 10px; }
+
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { position: fixed; right: 0; top: 64px; bottom: 0; width: min(300px, 86vw); z-index: 20; box-shadow: var(--shadow); }
+      .sidebar.closed { transform: translateX(100%); }
+      .cards, .two { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .auth-box { padding: 18px; }
+      .content { padding: 12px; }
+      .topbar { min-height: 64px; height: auto; padding: 8px 10px; flex-wrap: wrap; }
+      .topbar h2 { order: 3; width: 100%; text-align: center; font-size: 16px; }
+      .left-actions { max-width: calc(100vw - 74px); overflow: auto; }
+      .brand-name { font-size: 36px; }
+    }
+    @media print {
+      body { background: white; }
+      .topbar, .sidebar, .no-print { display: none !important; }
+      .shell, .content { display: block; padding: 0; }
+      .panel, .card { box-shadow: none; border: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main id="root"></main>
+  <script>
+    const $ = (s, p = document) => p.querySelector(s);
+    const $$ = (s, p = document) => [...p.querySelectorAll(s)];
+    const uid = () => Math.random().toString(36).slice(2, 10);
+    const todayISO = () => new Date().toISOString().slice(0, 10);
+    const money = n => `${Number(n || 0).toLocaleString("ar-EG")} ج.م`;
+    const normalizeDigits = s => String(s || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+    const storeKey = "plasma-web-state-v3-clean";
+    const months = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+    const weekDays = ["السبت","الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+
+    const defaults = {
+      settings: {
+        company: "plasma",
+        welcome: "مرحبا",
+        logo: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/plasma-logo.jpeg",
+        background: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/lab-background.png",
+        pageBackgrounds: {
+          dashboard: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/lab-background.png",
+          income: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/bg-income.png",
+          expenses: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/bg-expenses.png",
+          inventory: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/bg-admin.png",
+          maintenance: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/bg-admin.png",
+          search: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/bg-search.png",
+          users: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/bg-admin.png",
+          trash: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/bg-admin.png",
+          settings: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/bg-admin.png"
+        },
+        centralSync: true,
+        cloudProvider: "local",
+        apiUrl: "https://plasma-labs-cloud.bashamedo322.chatgpt.site",
+        wsUrl: "",
+        apiToken: "plasma-local-token",
+        firebaseConfig: "",
+        firebaseDocId: "main",
+        securityNote: "جلسات آمنة، كلمات مرور مشفرة على السيرفر، صلاحيات، سجل نشاطات، ومنع تعارض بالتحديثات المتزامنة.",
+        failLimit: 5,
+        splashDurationSeconds: 5,
+        trashRetentionDays: 30,
+        loginTitle: "تسجيل الدخول",
+        forgotTitle: "استعادة كلمة المرور",
+        signupTitle: "طلب مستخدم جديد",
+        dashboardTitle: "لوحة إحصائية",
+        incomeTitle: "صفحة الدخل",
+        expensesTitle: "صفحة المصروفات",
+        inventoryTitle: "المخزون",
+        maintenanceTitle: "صيانة الأجهزة",
+        searchTitle: "البحث",
+        usersTitle: "إدارة المستخدمين",
+        settingsTitle: "الإعدادات",
+        chartColors: ["#1285d9","#12c4c7","#16a34a","#f59e0b"],
+        dashboardCards: ["الدخل","المصروفات","الأرباح","الجروبات النشطة","الجروبات المنتهية","انتظار البدء","إجمالي الطلاب"],
+        expenseFields: ["الإيجار","الإنترنت والتليفون","الكهرباء","الخدمات","صيانة الأجهزة","أدوات نظافة","الإكراميات","مصروفات أخري"],
+        incomeColumns: ["حجز vod","القسط الأول","القسط الثاني"],
+        nav: { dashboard:"الرئيسية", income:"الدخل", expenses:"المصروفات", inventory:"المخزون", maintenance:"صيانة الأجهزة", search:"البحث", users:"إدارة المستخدمين", trash:"سلة المحذوفات", settings:"الإعدادات" },
+        pageWashes: {
+          dashboard: "linear-gradient(120deg, rgba(236,254,255,.90), rgba(255,255,255,.76))",
+          income: "linear-gradient(120deg, rgba(240,253,250,.91), rgba(255,255,255,.78))",
+          expenses: "linear-gradient(120deg, rgba(255,247,237,.90), rgba(255,255,255,.80))",
+          inventory: "linear-gradient(120deg, rgba(236,253,245,.92), rgba(255,255,255,.80))",
+          maintenance: "linear-gradient(120deg, rgba(239,246,255,.92), rgba(255,255,255,.80))",
+          search: "linear-gradient(120deg, rgba(239,246,255,.91), rgba(255,255,255,.78))",
+          users: "linear-gradient(120deg, rgba(245,243,255,.90), rgba(255,255,255,.80))",
+          trash: "linear-gradient(120deg, rgba(241,245,249,.92), rgba(255,255,255,.80))",
+          settings: "linear-gradient(120deg, rgba(248,250,252,.90), rgba(255,255,255,.78))"
+        }
+      },
+      revision: 1,
+      pendingSync: false,
+      pendingActions: [],
+      lastSyncAt: "",
+      lastOfflineNoticeAt: 0,
+      users: [{
+        id: "admin", fullName: "المدير الرئيسي", username: "admin", password: "123456789", role: "مدير",
+        suspended: false, tempPassword: "", mustChangePassword: false, failed: 0,
+        permissions: { fullAccess: true, dashboard: true, income: { view:true, add:true, print:true, edit:true, delete:true }, expenses: { view:true, add:true, print:true, edit:true, delete:true }, inventory: { view:true, add:true, print:true, edit:true, delete:true }, maintenance: { view:true, add:true, print:true, edit:true, delete:true }, search: { view:true, add:true, print:true, edit:true, delete:true }, users: { view:true, add:true, print:true, edit:true, delete:true }, trash: { view:true, add:true, print:true, edit:true, delete:true } }
+      }],
+      signupRequests: [],
+      resetRequests: [],
+      groups: [],
+      expenses: {},
+      inventory: [],
+      maintenanceDevices: [],
+      maintenanceRecords: {},
+      trash: [],
+      notifications: [],
+      activity: []
+    };
+
+    let state = load();
+    let currentUser = null;
+    let view = "dashboard";
+    let sidebarOpen = true;
+    let incomeGroupFilter = "active";
+    let focusTarget = null;
+    let centralAvailable = false;
+    let expenseMonth = new Date().getMonth();
+    let expenseYear = new Date().getFullYear();
+    let expensesYearMode = false;
+    let newUserPermissions = defaultPermissions();
+    let deviceLabel = detectDevice();
+    let deferredInstallPrompt = null;
+    let firebaseApp = null;
+    let firebaseApi = null;
+    let firebaseDocRef = null;
+    let firebaseEvents = null;
+    let applyingRemoteState = false;
+
+    function pendingUserWork() {
+      return (state.signupRequests || []).length + (state.resetRequests || []).length;
+    }
+    function clearRequestNotice(requestId, requestType) {
+      state.notifications = (state.notifications || []).filter(n => !(n.requestId === requestId && n.requestType === requestType));
+    }
+    function connectionText() {
+      const internet = navigator.onLine === false ? "النت مفصول" : "النت متصل";
+      const serverName = state.settings.cloudProvider === "firebase" ? "السحابة" : "السيرفر";
+      const server = state.settings.centralSync ? (centralAvailable ? `${serverName} متصلة` : `${serverName} غير متصلة`) : "مزامنة محلية";
+      return `${internet} - ${server}`;
+    }
+    function detectDevice() {
+      const ua = navigator.userAgent || "";
+      const platform = navigator.userAgentData?.platform || navigator.platform || "";
+      const browser = ua.includes("Edg/") ? "Microsoft Edge" : ua.includes("Chrome/") ? "Google Chrome" : ua.includes("Firefox/") ? "Firefox" : ua.includes("Safari/") ? "Safari" : "Browser";
+      const os = /Windows NT 10/.test(ua) ? "Windows 11/10" : /Android/.test(ua) ? "Android" : /iPhone/.test(ua) ? "iPhone iOS" : /iPad/.test(ua) ? "iPadOS" : /Mac OS X/.test(ua) ? "macOS" : platform || "Unknown OS";
+      const kind = /Mobi|Android|iPhone|iPad/.test(ua) ? "تليفون/تابلت" : "كمبيوتر/لاب";
+      return `${kind} - ${os} - ${browser}${platform ? ` - ${platform}` : ""}`;
+    }
+    async function refreshDeviceInfo() {
+      try {
+        const data = navigator.userAgentData;
+        if (data?.getHighEntropyValues) {
+          const h = await data.getHighEntropyValues(["platform", "platformVersion", "model", "uaFullVersion"]);
+          const model = h.model ? ` - ${h.model}` : "";
+          const mobile = data.mobile ? "تليفون" : "كمبيوتر/لاب";
+          deviceLabel = `${mobile} - ${h.platform || data.platform || ""} ${h.platformVersion || ""}${model} - ${data.brands?.map(b=>b.brand).join("/") || "Browser"}`.trim();
+        }
+      } catch {}
+    }
+
+    function defaultPermissions() {
+      const ops = { view: true, add: true, print: true, edit: true, delete: true };
+      return {
+        fullAccess: false,
+        dashboard: true,
+        income: { ...ops },
+        expenses: { ...ops },
+        inventory: { ...ops },
+        maintenance: { ...ops },
+        search: { view: true, add: false, print: true, edit: false, delete: false },
+        users: { view: false, add: false, print: false, edit: false, delete: false },
+        trash: { view: false, add: false, print: false, edit: false, delete: false }
+      };
+    }
+    function clonePermissions(permissions) {
+      const base = defaultPermissions();
+      const p = permissions || {};
+      const normalizeArea = (area, value) => {
+        if (typeof value === "object" && value !== null) return { ...base[area], ...value };
+        if (value === "all") return { view:true, add:true, print:true, edit:true, delete:true };
+        if (value === "read" || value === true) return { ...base[area], view:true, add:false, print:false, edit:false, delete:false };
+        if (value === "none" || value === false) return { ...base[area], view:false, add:false, print:false, edit:false, delete:false };
+        return { ...base[area] };
+      };
+      return {
+        ...base,
+        fullAccess: !!p.fullAccess,
+        dashboard: p.dashboard !== undefined ? !!p.dashboard : base.dashboard,
+        income: normalizeArea("income", p.income),
+        expenses: normalizeArea("expenses", p.expenses),
+        inventory: normalizeArea("inventory", p.inventory),
+        maintenance: normalizeArea("maintenance", p.maintenance),
+        search: normalizeArea("search", p.search),
+        users: normalizeArea("users", p.users),
+        trash: normalizeArea("trash", p.trash)
+      };
+    }
+
+    function load() {
+      const saved = localStorage.getItem(storeKey);
+      if (!saved) return structuredClone(defaults);
+      const parsed = JSON.parse(saved);
+      parsed.settings = normalizeSettings(parsed.settings);
+      if (!parsed.settings.apiUrl) {
+        parsed.settings.centralSync = true;
+        parsed.settings.apiUrl = "http://127.0.0.1:8799";
+        parsed.settings.apiToken = "plasma-local-token";
+      }
+      parsed.revision ||= 1;
+      parsed.pendingSync ||= false;
+      parsed.pendingActions ||= [];
+      parsed.trash ||= [];
+      parsed.inventory ||= [];
+      parsed.maintenanceDevices ||= [];
+      parsed.maintenanceRecords ||= {};
+      parsed.users = (parsed.users || []).map(u => ({ ...u, permissions: clonePermissions(u.permissions) }));
+      cleanupTrash(parsed);
+      return parsed;
+    }
+    function normalizeSettings(settings = {}) {
+      const merged = { ...defaults.settings, ...settings, nav: { ...defaults.settings.nav, ...((settings || {}).nav || {}) } };
+      merged.pageWashes = { ...defaults.settings.pageWashes, ...((settings || {}).pageWashes || {}) };
+      merged.pageBackgrounds = { ...defaults.settings.pageBackgrounds, ...((settings || {}).pageBackgrounds || {}) };
+      merged.dashboardCards = defaults.settings.dashboardCards.map((label, i) => (settings.dashboardCards || [])[i] || label);
+      for (const [k, v] of Object.entries(defaults.settings.pageBackgrounds)) {
+        if (!merged.pageBackgrounds[k] || merged.pageBackgrounds[k] === "https://plasma-labs-cloud.bashamedo322.chatgpt.site/lab-background.png") merged.pageBackgrounds[k] = v;
+      }
+      return merged;
+    }
+    function save(action) {
+      if (action && currentUser) {
+        state.activity.unshift({ id: uid(), user: currentUser.fullName, username: currentUser.username, at: new Date().toISOString(), device: deviceLabel, action });
+        state.pendingSync = true;
+        state.pendingActions.unshift({ id: uid(), action, at: new Date().toISOString(), user: currentUser.username });
+        notifyAdmin(action);
+      }
+      state.revision = Number(state.revision || 1) + 1;
+      cleanupTrash(state);
+      localStorage.setItem(storeKey, JSON.stringify(state));
+      pushCentral(action);
+      if ("BroadcastChannel" in window) new BroadcastChannel("plasma-sync").postMessage("updated");
+    }
+    if ("BroadcastChannel" in window) new BroadcastChannel("plasma-sync").onmessage = () => { state = load(); renderApp(); };
+    window.addEventListener("storage", () => { state = load(); renderApp(); });
+
+    function applyTheme() {
+      document.documentElement.style.setProperty("--brand", state.settings.chartColors[0] || "#1285d9");
+      document.documentElement.style.setProperty("--brand2", state.settings.chartColors[1] || "#12c4c7");
+      const pageBg = state.settings.pageBackgrounds?.[view] || state.settings.background || "https://plasma-labs-cloud.bashamedo322.chatgpt.site/lab-background.png";
+      document.documentElement.style.setProperty("--app-bg", `url("${pageBg}")`);
+      document.documentElement.style.setProperty("--page-wash", state.settings.pageWashes[view] || defaults.settings.pageWashes.dashboard);
+    }
+    function useFirebaseCloud() {
+      return state.settings.centralSync && state.settings.cloudProvider === "firebase" && !!state.settings.firebaseConfig.trim();
+    }
+    function firebaseConfigObject() {
+      try { return JSON.parse(state.settings.firebaseConfig || "{}"); } catch { return null; }
+    }
+    async function initFirebaseCloud() {
+      if (!useFirebaseCloud()) return false;
+      const config = firebaseConfigObject();
+      if (!config?.apiKey || !config?.projectId) return false;
+      if (!firebaseApi) {
+        const appMod = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
+        const authMod = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js");
+        const dbMod = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
+        firebaseApi = { ...appMod, ...authMod, ...dbMod };
+      }
+      if (!firebaseApp) firebaseApp = firebaseApi.initializeApp(config);
+      const auth = firebaseApi.getAuth(firebaseApp);
+      if (!auth.currentUser) await firebaseApi.signInAnonymously(auth);
+      const db = firebaseApi.getFirestore(firebaseApp);
+      firebaseDocRef = firebaseApi.doc(db, "plasma", state.settings.firebaseDocId || "main");
+      return true;
+    }
+    function applyRemoteState(remote) {
+      applyingRemoteState = true;
+      state = { ...defaults, ...remote, settings: normalizeSettings(remote.settings) };
+      state.users = (state.users || []).map(u => ({ ...u, permissions: clonePermissions(u.permissions) }));
+      state.trash ||= [];
+      cleanupTrash(state);
+      localStorage.setItem(storeKey, JSON.stringify(state));
+      applyingRemoteState = false;
+      if (currentUser) currentUser = state.users.find(u => u.id === currentUser.id) || currentUser;
+    }
+    async function pullFirebaseCloud() {
+      if (state.pendingSync) return pushFirebaseCloud("مزامنة العمليات المعلقة");
+      try {
+        const wasAvailable = centralAvailable;
+        if (!await initFirebaseCloud()) { centralAvailable = false; return false; }
+        const snap = await firebaseApi.getDoc(firebaseDocRef);
+        centralAvailable = true;
+        if (snap.exists()) {
+          const remote = snap.data();
+          if (remote && Number(remote.revision || 0) > Number(state.revision || 0)) {
+            applyRemoteState(remote);
+            renderApp();
+          }
+        } else {
+          await pushFirebaseCloud("تهيئة قاعدة بيانات السحابة");
+        }
+        if (!wasAvailable && currentUser) renderApp();
+        return true;
+      } catch {
+        centralAvailable = false;
+        return false;
+      }
+    }
+    function setupFirebaseEvents() {
+      if (firebaseEvents) { firebaseEvents(); firebaseEvents = null; }
+      initFirebaseCloud().then(ok => {
+        if (!ok) return;
+        firebaseEvents = firebaseApi.onSnapshot(firebaseDocRef, snap => {
+          if (!snap.exists() || applyingRemoteState) return;
+          const remote = snap.data();
+          if (remote && Number(remote.revision || 0) > Number(state.revision || 0)) {
+            applyRemoteState(remote);
+            if (currentUser) renderApp();
+          }
+        }, () => { centralAvailable = false; if (currentUser) renderApp(); });
+      });
+    }
+    async function pushFirebaseCloud(action) {
+      try {
+        if (!await initFirebaseCloud()) return false;
+        applyingRemoteState = true;
+        await firebaseApi.setDoc(firebaseDocRef, { ...state, lastAction: action || "", updatedAt: new Date().toISOString() });
+        applyingRemoteState = false;
+        centralAvailable = true;
+        state.pendingSync = false;
+        state.pendingActions = [];
+        state.lastSyncAt = new Date().toISOString();
+        localStorage.setItem(storeKey, JSON.stringify(state));
+        return true;
+      } catch {
+        applyingRemoteState = false;
+        centralAvailable = false;
+        state.pendingSync = true;
+        localStorage.setItem(storeKey, JSON.stringify(state));
+        if (currentUser) renderApp();
+        return false;
+      }
+    }
+    async function pullCentral() {
+      if (useFirebaseCloud()) return pullFirebaseCloud();
+      if (!state.settings.centralSync || !state.settings.apiUrl) return false;
+      if (state.pendingSync) return pushCentral("مزامنة العمليات المعلقة");
+      try {
+        const wasAvailable = centralAvailable;
+        const res = await fetch(`${apiBase()}/state`, { headers: centralHeaders() });
+        if (!res.ok) { centralAvailable = false; return false; }
+        centralAvailable = true;
+        const remote = await res.json();
+        if (remote && Number(remote.revision || 0) > Number(state.revision || 0)) {
+          applyRemoteState(remote);
+          renderApp();
+        }
+        if (!wasAvailable && currentUser) renderApp();
+        return true;
+      } catch {
+        centralAvailable = false;
+        return false;
+      }
+    }
+    setTimeout(() => pullCentral(), 0);
+    function centralHeaders(extra = {}) {
+      const headers = { "x-plasma-client": currentUser?.username || "guest", ...extra };
+      if (state.settings.apiToken) headers["x-plasma-token"] = state.settings.apiToken;
+      return headers;
+    }
+    function apiBase() {
+      const configured = state.settings.apiUrl || "http://127.0.0.1:8799";
+      if (location.protocol.startsWith("http") && configured.includes("127.0.0.1")) return location.origin;
+      return configured.replace(/\/$/, "");
+    }
+    let centralEvents = null;
+    function setupCentralEvents() {
+      if (useFirebaseCloud()) return setupFirebaseEvents();
+      if (centralEvents) { centralEvents.close(); centralEvents = null; }
+      if (!state.settings.centralSync || !state.settings.apiUrl || !("EventSource" in window)) return;
+      const token = state.settings.apiToken ? `?token=${encodeURIComponent(state.settings.apiToken)}` : "";
+      centralEvents = new EventSource(`${apiBase()}/events${token}`);
+      centralEvents.onmessage = () => pullCentral();
+    }
+    async function pushCentral(action) {
+      if (applyingRemoteState) return false;
+      if (useFirebaseCloud()) return pushFirebaseCloud(action);
+      if (!state.settings.centralSync || !state.settings.apiUrl) return false;
+      try {
+        const res = await fetch(`${apiBase()}/state`, {
+          method: "PUT",
+          headers: centralHeaders({ "content-type": "application/json", "x-plasma-revision": String(state.revision - 1) }),
+          body: JSON.stringify({ ...state, lastAction: action || "" })
+        });
+        if (res.ok) {
+          centralAvailable = true;
+          state.pendingSync = false;
+          state.pendingActions = [];
+          state.lastSyncAt = new Date().toISOString();
+          localStorage.setItem(storeKey, JSON.stringify(state));
+          return true;
+        } else if (res.status === 409) {
+          const localPending = structuredClone(state);
+          const latest = await fetch(`${apiBase()}/state`, { headers: centralHeaders() });
+          if (latest.ok) {
+            const remote = await latest.json();
+            state = { ...defaults, ...remote, settings: normalizeSettings(remote.settings) };
+            mergeImportedState(localPending);
+            state.pendingSync = true;
+            state.revision = Number(remote.revision || state.revision || 1) + 1;
+            localStorage.setItem(storeKey, JSON.stringify(state));
+            return pushCentral("مزامنة العمليات المعلقة");
+          }
+          state.pendingSync = true;
+          localStorage.setItem(storeKey, JSON.stringify(state));
+          return false;
+        }
+      } catch {
+        centralAvailable = false;
+        const now = Date.now();
+        if (!state.lastOfflineNoticeAt || now - state.lastOfflineNoticeAt > 60000) {
+          state.lastOfflineNoticeAt = now;
+        }
+        state.pendingSync = true;
+        localStorage.setItem(storeKey, JSON.stringify(state));
+        renderApp();
+        return false;
+      }
+      return false;
+    }
+    function flushPendingSync() {
+      if (state.pendingSync && navigator.onLine !== false) pushCentral("مزامنة العمليات المعلقة");
+    }
+    function notifyAdmin(action) {
+      if (!currentUser || currentUser.id === "admin" || !action) return;
+      const area = notificationArea(action);
+      if (!area) return;
+      state.notifications ||= [];
+      state.notifications.unshift({ id: uid(), text: `${currentUser.fullName} قام بـ ${action}`, seen: false, at: new Date().toISOString(), area, user: currentUser.username, device: deviceLabel });
+    }
+    function notificationArea(action = "") {
+      if (action === "تسجيل دخول") return "users";
+      if (action.includes("طالب")) return "income";
+      if (action.includes("مخزون")) return "inventory";
+      if (action.includes("صيانة") || action.includes("جهاز")) return "maintenance";
+      if (action.includes("طباعة")) return "income";
+      if (action.includes("طلب مستخدم") || action.includes("إعادة كلمة مرور")) return "users";
+      return "";
+    }
+    function cleanupTrash(target = state) {
+      const days = Number(target.settings?.trashRetentionDays || 0);
+      if (!days || days < 1 || !Array.isArray(target.trash)) return;
+      const limit = Date.now() - days * 24 * 60 * 60 * 1000;
+      target.trash = target.trash.filter(item => !item.deletedAt || new Date(item.deletedAt).getTime() >= limit);
+    }
+    window.addEventListener("online", flushPendingSync);
+    window.addEventListener("online", () => { if (currentUser) renderApp(); });
+    window.addEventListener("offline", () => { if (currentUser) renderApp(); });
+    setInterval(flushPendingSync, 10000);
+    setInterval(() => { if (currentUser && state.settings.centralSync && navigator.onLine !== false) pullCentral(); }, 3500);
+    function logoHtml(cls = "") { return `<img class="logo-img ${cls}" src="${state.settings.logo || "https://plasma-labs-cloud.bashamedo322.chatgpt.site/plasma-logo.jpeg"}" alt="plasma">`; }
+    function can(area, op = "view") {
+      if (!currentUser) return false;
+      if (currentUser.role === "مدير") return true;
+      const p = clonePermissions(currentUser.permissions || {});
+      if (p.fullAccess && area !== "settings") return true;
+      if (area === "dashboard") return !!p.dashboard;
+      const v = p[area];
+      if (op === "view") return !!(v && Object.values(v).some(Boolean));
+      return !!(v && v[op]);
+    }
+    function canOpenView(v) {
+      if (v === "settings") return currentUser?.id === "admin";
+      return can(v === "dashboard" ? "dashboard" : v);
+    }
+    function firstAllowedView() {
+      return ["dashboard","income","expenses","inventory","maintenance","search","users","trash","settings"].find(canOpenView) || "dashboard";
+    }
+    function closeSidebarAfterMobileChoice() {
+      if (window.matchMedia && window.matchMedia("(max-width: 760px)").matches) sidebarOpen = false;
+    }
+    function markFocused(selector) {
+      requestAnimationFrame(() => {
+        const el = $(selector);
+        if (!el) return;
+        el.classList.add("target-flash");
+        el.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
+        setTimeout(() => el.classList.remove("target-flash"), 5200);
+      });
+    }
+    function trashItem(type, label, data) {
+      state.trash ||= [];
+      state.trash.unshift({ id: uid(), type, label, data: structuredClone(data), deletedAt: new Date().toISOString(), by: currentUser?.fullName || "" });
+    }
+    function restoreTrash(item) {
+      if (item.type === "group" && !state.groups.some(g => g.id === item.data.id)) state.groups.push(item.data);
+      if (item.type === "student") {
+        const g = state.groups.find(x => x.id === item.data.groupId);
+        if (!g) return alert("الجروب الأصلي غير موجود. استعد الجروب أولاً لو كان محذوف.");
+        if (!g.students.some(s => s.id === item.data.student.id)) g.students.push(item.data.student);
+      }
+      if (item.type === "expenses") {
+        state.expenses[item.data.year] ||= {};
+        if (!state.expenses[item.data.year][item.data.month]) state.expenses[item.data.year][item.data.month] = item.data.row;
+      }
+      if (item.type === "inventory" && !state.inventory.some(x => x.id === item.data.id)) state.inventory.push(item.data);
+      if (item.type === "maintenanceDevice") {
+        const device = state.maintenanceDevices.find(x => x.id === item.data.id);
+        if (device) delete device.deletedFrom;
+        else state.maintenanceDevices.push(item.data);
+      }
+      if (item.type === "user" && !state.users.some(u => u.id === item.data.id || u.username === item.data.username)) state.users.push(item.data);
+      state.trash = state.trash.filter(x => x.id !== item.id);
+    }
+
+    function authScreen(mode = "login", message = "") {
+      applyTheme();
+      $("#root").innerHTML = `<section class="auth-shell"><div class="auth-box">
+        <div class="brand">${logoHtml()}<h1 class="brand-name">${state.settings.company}</h1><p class="muted">${mode === "login" ? state.settings.loginTitle : mode === "forgot" ? state.settings.forgotTitle : state.settings.signupTitle}</p></div>
+        ${message ? `<p class="pill">${message}</p>` : ""}
+        ${mode === "login" ? loginForm() : mode === "forgot" ? forgotForm() : signupForm()}
+        <div class="copyright">جميع الحقوق محفوظة لشركة ${state.settings.company}</div>
+      </div></section>`;
+      bindAuth(mode);
+    }
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      let reloadedByWorker = false;
+      navigator.serviceWorker.register("sw.js").then(reg => {
+        reg.update().catch(() => {});
+        if (reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" });
+      }).catch(() => {});
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (reloadedByWorker) return;
+        reloadedByWorker = true;
+        location.reload();
+      });
+    }
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (currentUser) renderApp();
+    });
+    async function installApp() {
+      if (!deferredInstallPrompt) return alert("لو زر التثبيت مش متاح من المتصفح، افتح قائمة المتصفح واختر Add to Home screen أو Install app.");
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice.catch(() => {});
+      deferredInstallPrompt = null;
+      renderApp();
+    }
+    function passwordField(id, label) {
+      return `<label>${label}<div class="password-wrap"><input id="${id}" type="password" minlength="4" required><button class="eye-btn" type="button" data-eye="${id}" title="إظهار كلمة المرور"></button></div></label>`;
+    }
+    function loginForm() {
+      return `<form class="auth-form" id="loginForm">
+        <label>اسم المستخدم<input id="loginUser" autocomplete="username" pattern="[A-Za-z]+" required></label>
+        ${passwordField("loginPass", "كلمة المرور")}
+        <button>دخول</button>
+        <div class="links"><button class="link" type="button" data-mode="forgot">نسيت كلمة السر</button><button class="link" type="button" data-mode="signup">طلب مستخدم جديد</button></div>
+      </form>`;
+    }
+    function forgotForm() {
+      return `<form class="auth-form" id="forgotForm">
+        <label>الاسم كامل<input id="forgotFull" required></label>
+        <label>اسم المستخدم<input id="forgotUser" pattern="[A-Za-z]+" required></label>
+        <div class="toolbar"><button>إرسال</button><button class="ghost" type="button" data-mode="login">رجوع</button></div>
+      </form>`;
+    }
+    function signupForm() {
+      return `<form class="auth-form" id="signupForm">
+        <label>الاسم بالكامل<input id="signupFull" required></label>
+        <label>اسم المستخدم<input id="signupUser" pattern="[A-Za-z]+" required></label>
+        ${passwordField("signupPass", "كلمة المرور")}
+        ${passwordField("signupPass2", "تأكيد كلمة المرور")}
+        <div class="toolbar"><button>تقديم</button><button class="ghost" type="button" data-mode="login">رجوع</button></div>
+      </form>`;
+    }
+    function bindAuth(mode) {
+      $$("[data-mode]").forEach(b => b.onclick = () => authScreen(b.dataset.mode));
+      bindPasswordEyes();
+      if (mode === "login") $("#loginForm").onsubmit = async e => {
+        e.preventDefault();
+        const connected = await pullCentral();
+        if (!connected) return authScreen("login", "البرنامج يعمل أونلاين فقط. افتح البرنامج من start-plasma-local أو تأكد أن السيرفر المركزي شغال.");
+        const username = $("#loginUser").value.trim();
+        const password = normalizeDigits($("#loginPass").value.trim());
+        const u = state.users.find(x => x.username === username);
+        if (!u) return authScreen("login", "بيانات الدخول غير صحيحة");
+        if (u.suspended) return authScreen("login", "الحساب موقوف وينتظر تنشيط المدير");
+        if (u.password !== password && u.tempPassword !== password) {
+          u.failed = (u.failed || 0) + 1;
+          if (u.failed >= Number(state.settings.failLimit || 5)) {
+            u.suspended = true;
+          state.notifications.unshift({ id: uid(), text: `تم تعليق حساب ${u.username} بعد محاولات فاشلة`, seen: false, at: new Date().toISOString(), area: "users" });
+          }
+          save();
+          return authScreen("login", "بيانات الدخول غير صحيحة");
+        }
+        u.failed = 0;
+        currentUser = u;
+        save("تسجيل دخول");
+        if (u.tempPassword === password || u.mustChangePassword) return changePasswordScreen();
+        splash();
+      };
+      if (mode === "forgot") $("#forgotForm").onsubmit = e => {
+        e.preventDefault();
+        const fullName = $("#forgotFull").value.trim(), username = $("#forgotUser").value.trim();
+        const u = state.users.find(x => x.username === username && x.fullName === fullName);
+        if (!u) return authScreen("forgot", "البيانات غير مطابقة لأي مستخدم");
+        if (!state.resetRequests.some(r => r.username === username)) {
+          const request = { id: uid(), fullName, username, device: deviceLabel, at: new Date().toISOString() };
+          state.resetRequests.push(request);
+          state.notifications.unshift({ id: uid(), requestId: request.id, requestType: "reset", text: `طلب إعادة كلمة مرور: ${username}`, seen: false, at: new Date().toISOString(), area: "users" });
+        }
+        save();
+        authScreen("login", "تم إرسال الطلب للمدير");
+      };
+      if (mode === "signup") $("#signupForm").onsubmit = e => {
+        e.preventDefault();
+        const fullName = $("#signupFull").value.trim(), username = $("#signupUser").value.trim(), p1 = normalizeDigits($("#signupPass").value), p2 = normalizeDigits($("#signupPass2").value);
+        if (!/^[\u0600-\u06FF ]+$/.test(fullName) || fullName.split(/\s+/).length < 2) return authScreen("signup", "الاسم الكامل عربي واسمين على الأقل");
+        if (!/^[A-Za-z]+$/.test(username)) return authScreen("signup", "اسم المستخدم إنجليزي كلمة واحدة");
+        if (p1.length < 4 || p1 !== p2) return authScreen("signup", "كلمة المرور غير مطابقة أو قصيرة");
+        if (state.users.some(u => u.username === username) || state.signupRequests.some(r => r.username === username)) return authScreen("signup", "اسم المستخدم موجود بالفعل");
+        const request = { id: uid(), fullName, username, password: p1, device: deviceLabel, at: new Date().toISOString() };
+        state.signupRequests.push(request);
+        state.notifications.unshift({ id: uid(), requestId: request.id, requestType: "signup", text: `طلب مستخدم جديد: ${username}`, seen: false, at: new Date().toISOString(), area: "users" });
+        save();
+        authScreen("login", "تم تقديم الطلب وينتظر موافقة المدير");
+      };
+    }
+    function changePasswordScreen() {
+      $("#root").innerHTML = `<section class="auth-shell"><div class="auth-box"><div class="brand">${logoHtml()}<h1 class="brand-name">${state.settings.company}</h1><p>تعيين كلمة مرور جديدة</p></div>
+        <form class="auth-form" id="changeForm">${passwordField("newPass", "كلمة المرور الجديدة")}${passwordField("newPass2", "تأكيد كلمة المرور الجديدة")}<button>حفظ</button></form></div></section>`;
+      bindPasswordEyes();
+      $("#changeForm").onsubmit = e => {
+        e.preventDefault();
+        const p1 = normalizeDigits($("#newPass").value), p2 = normalizeDigits($("#newPass2").value);
+        if (p1.length < 4 || p1 !== p2) return alert("تأكد من كلمة المرور");
+        currentUser.password = p1; currentUser.tempPassword = ""; currentUser.mustChangePassword = false;
+        save("تغيير كلمة المرور");
+        splash();
+      };
+    }
+    function splash() {
+      $("#root").innerHTML = `<section class="splash"><div class="splash-inner">${logoHtml()}<h2 class="brand-name">${state.settings.company}</h2><p>${state.settings.welcome} ${currentUser.fullName}</p></div></section>`;
+      const duration = Math.max(1, Number(state.settings.splashDurationSeconds || 5)) * 1000;
+      setTimeout(renderApp, duration);
+    }
+
+    function renderApp() {
+      if (!currentUser) return authScreen();
+      currentUser = state.users.find(u => u.id === currentUser.id) || currentUser;
+      if (!canOpenView(view)) view = firstAllowedView();
+      applyTheme();
+      const visible = visibleNotifications();
+      const unread = visible.filter(n => !n.seen).length;
+      const connectionOk = navigator.onLine !== false && (!state.settings.centralSync || centralAvailable);
+      $("#root").innerHTML = `<section class="app">
+        <header class="topbar">
+          <div class="left-actions"><button class="icon bell ${unread ? "has-unread" : ""}" id="bell" data-count="${unread}" title="الإشعارات"><span></span></button>${deferredInstallPrompt ? `<button class="ghost" id="installApp" type="button">تثبيت</button>` : ""}<span class="pill"><i class="status-dot ${connectionOk ? "" : "off"}"></i>${connectionText()}</span></div>
+          <h2>${state.settings.company || "plasma"}</h2>
+          <button class="icon hamburger" id="toggleSide" title="لوحة التحكم"><span></span></button>
+        </header>
+        <div class="shell ${sidebarOpen ? "" : "sidebar-closed"}">
+          <aside class="sidebar ${sidebarOpen ? "" : "closed"}"><div class="brand no-print">${logoHtml()}<h2 class="brand-name">${state.settings.company}</h2></div><div class="nav">${nav("dashboard","▣")}${nav("income","+")}${nav("expenses","−")}${nav("inventory","□")}${nav("maintenance","◇")}${nav("search","⌕")}${nav("users","◎")}${nav("trash","♻")}${nav("settings","⚙")}</div><div class="side-footer"><span class="pill">${deviceLabel}</span><span class="pill">${syncLabel()}</span><button class="ghost" id="logout">تسجيل الخروج</button></div></aside>
+          <section class="content">${renderView()}</section>
+        </div>
+      </section>`;
+      $("#toggleSide").onclick = () => { sidebarOpen = !sidebarOpen; renderApp(); };
+      $("#logout").onclick = () => { currentUser = null; authScreen(); };
+      $("#bell").onclick = showNotifications;
+      if ($("#installApp")) $("#installApp").onclick = installApp;
+      $$(".nav button").forEach(b => b.onclick = () => { view = b.dataset.view; closeSidebarAfterMobileChoice(); renderApp(); });
+      setupCentralEvents();
+      pullCentral();
+      bindView();
+    }
+    function nav(v, icon) {
+      const allowed = v === "settings" ? currentUser.id === "admin" : can(v === "income" ? "income" : v === "expenses" ? "expenses" : v);
+      const badge = v === "users" && pendingUserWork() ? `<em class="count-badge">${pendingUserWork()}</em>` : "";
+      return allowed ? `<button class="${view === v ? "active" : ""}" data-view="${v}"><span class="nav-label">${state.settings.nav[v]}${badge}</span><b>${icon}</b></button>` : "";
+    }
+    function syncLabel() {
+      if (!state.settings.centralSync) return "وضع محلي";
+      if (!centralAvailable) return "غير متصل بالسيرفر";
+      if (state.pendingSync) return `عمليات معلقة: ${state.pendingActions.length || 1}`;
+      if (state.lastSyncAt) return `آخر مزامنة ${new Date(state.lastSyncAt).toLocaleTimeString("ar-EG")}`;
+      return "مزامنة تلقائية";
+    }
+    function title(v) {
+      return ({ dashboard: state.settings.dashboardTitle, income: state.settings.incomeTitle, expenses: state.settings.expensesTitle, inventory: state.settings.inventoryTitle, maintenance: state.settings.maintenanceTitle, search: state.settings.searchTitle, users: state.settings.usersTitle, trash: state.settings.nav.trash, settings: state.settings.settingsTitle })[v] || state.settings.dashboardTitle;
+    }
+    function showNotifications() {
+      const box = document.createElement("div");
+      box.className = "notice-list";
+      const visible = visibleNotifications();
+      box.innerHTML = visible.length ? visible.slice(0, 12).map(n => `<div><strong>${n.text}</strong><br><small class="muted">${new Date(n.at).toLocaleString("ar-EG")}${n.device ? ` - ${n.device}` : ""}</small></div>`).join("") : `<div class="empty">لا توجد إشعارات</div>`;
+      document.body.appendChild(box);
+      visible.forEach(n => n.seen = true); save();
+      setTimeout(() => document.addEventListener("click", () => box.remove(), { once: true }), 20);
+    }
+    function visibleNotifications() {
+      const list = state.notifications || [];
+      const allowed = list.filter(isAllowedNotification);
+      if (currentUser?.id === "admin") return allowed;
+      return allowed.filter(n => {
+        const area = n.area || notificationArea(n.text || "");
+        return !n.adminOnly && (!area || can(area, "view")) && (!n.forUserId || n.forUserId === currentUser?.id);
+      });
+    }
+    function isAllowedNotification(n) {
+      const text = n?.text || "";
+      return text.includes("تسجيل دخول") || text.includes("إضافة طالب") || text.includes("تعديل بيانات طالب") || text.includes("طباعة") || text.includes("مخزون") || text.includes("صيانة") || text.includes("جهاز") || text.includes("طلب مستخدم") || text.includes("طلب إعادة كلمة مرور");
+    }
+    function renderView() {
+      if (view === "income") return incomeView();
+      if (view === "expenses") return expensesView();
+      if (view === "inventory") return inventoryView();
+      if (view === "maintenance") return maintenanceView();
+      if (view === "search") return searchView();
+      if (view === "users") return usersView();
+      if (view === "trash") return trashView();
+      if (view === "settings") return settingsView();
+      return dashboardView();
+    }
+
+    function allIncome() { return state.groups.reduce((s,g)=>s + g.students.reduce((a,st)=>a + totalPaid(st), 0), 0); }
+    function totalPaid(st) { return Object.values(st.payments || {}).reduce((a,b)=>a + Number(b || 0), 0); }
+    function yearExpenses(year, month) {
+      const row = ((state.expenses[year] || {})[month] || {});
+      return state.settings.expenseFields.reduce((s,f)=>s + Number(row[f] || 0), 0);
+    }
+    function ensureInventory() {
+      state.inventory ||= [];
+      state.inventory.forEach(item => {
+        item.inStock = Math.max(0, Number(item.inStock || 0));
+        item.issued = Math.max(0, Number(item.issued || 0));
+      });
+    }
+    function inventoryTotal(item) { return Number(item.inStock || 0) + Number(item.issued || 0); }
+    function monthKey(year, month) { return `${year}-${String(Number(month) + 1).padStart(2, "0")}`; }
+    function monthIndex(year, month) { return Number(year) * 12 + Number(month); }
+    function ensureMaintenance() {
+      state.maintenanceDevices ||= [];
+      state.maintenanceRecords ||= {};
+      state.maintenanceDevices.forEach(d => {
+        d.createdYear ||= new Date().getFullYear();
+        d.createdMonth ??= new Date().getMonth();
+      });
+    }
+    function visibleMaintenanceDevices(year, month) {
+      ensureMaintenance();
+      const current = monthIndex(year, month);
+      return state.maintenanceDevices.filter(d => monthIndex(d.createdYear, d.createdMonth) <= current && (!d.deletedFrom || monthIndex(d.deletedFrom.year, d.deletedFrom.month) > current));
+    }
+    function maintenanceRecord(deviceId, year, month) {
+      ensureMaintenance();
+      const key = monthKey(year, month);
+      state.maintenanceRecords[key] ||= {};
+      state.maintenanceRecords[key][deviceId] ||= { under: 0, done: 0, notes: "" };
+      return state.maintenanceRecords[key][deviceId];
+    }
+    function maintenanceSummary(year, month) {
+      return visibleMaintenanceDevices(year, month).reduce((sum, d) => {
+        const r = maintenanceRecord(d.id, year, month);
+        sum.under += Number(r.under || 0);
+        sum.done += Number(r.done || 0);
+        return sum;
+      }, { under: 0, done: 0 });
+    }
+    function groupStatus(g) {
+      const now = todayISO();
+      if (now < g.start) return { key: "waiting", text: "انتظار البدء", cls: "status-waiting" };
+      if (now > g.end) return { key: "ended", text: "منتهية", cls: "status-ended" };
+      return { key: "active", text: "نشطة", cls: "status-active" };
+    }
+    function dashboardView() {
+      const now = new Date(), y = now.getFullYear(), m = now.getMonth();
+      const statuses = state.groups.map(g => groupStatus(g).key);
+      const income = allIncome(), exp = yearExpenses(y, m), profit = income - exp;
+      const active = statuses.filter(s => s === "active").length;
+      const ended = statuses.filter(s => s === "ended").length;
+      const waiting = statuses.filter(s => s === "waiting").length;
+      const totalStudents = state.groups.reduce((sum, g) => sum + (g.students || []).length, 0);
+      const maintenance = maintenanceSummary(y, m);
+      return `<div class="section-head"><h3>${state.settings.dashboardTitle}</h3><div class="pill">الشهر الحالي: ${months[m]} ${y}</div></div>
+        <div class="grid cards">
+          <div class="card">${state.settings.dashboardCards[0] || "الدخل"}<strong>${money(income)}</strong></div>
+          <div class="card">${state.settings.dashboardCards[1] || "المصروفات"}<strong>${money(exp)}</strong></div>
+          <div class="card">${state.settings.dashboardCards[2] || "الأرباح"}<strong>${money(profit)}</strong></div>
+          <div class="card">${state.settings.dashboardCards[3] || "الجروبات النشطة"}<strong>${active}</strong></div>
+          <div class="card">${state.settings.dashboardCards[4] || "الجروبات المنتهية"}<strong>${ended}</strong></div>
+          <div class="card">${state.settings.dashboardCards[5] || "انتظار البدء"}<strong>${waiting}</strong></div>
+          <div class="card">${state.settings.dashboardCards[6] || "إجمالي الطلاب"}<strong>${totalStudents}</strong></div>
+          <div class="card">أجهزة تحت الصيانة<strong>${maintenance.under}</strong></div>
+          <div class="card">أجهزة تمت صيانتها<strong>${maintenance.done}</strong></div>
+        </div>
+        <div class="grid two" style="margin-top:14px">
+          <div class="panel"><div class="section-head"><h3>تحليل الشهر</h3>${legend(["الدخل","المصروفات","الأرباح"])}</div><canvas class="chart" id="monthChart"></canvas></div>
+          <div class="panel"><div class="section-head"><h3>تحليل الأسبوع بالأيام</h3>${legend(["دخل","مصروف","ربح"])}</div><canvas class="chart" id="weekChart"></canvas></div>
+        </div>`;
+    }
+    function legend(labels) { return `<div class="toolbar">${labels.map((l,i)=>`<span class="pill"><i class="dot" style="--c:${state.settings.chartColors[i] || "#1285d9"}"></i>${l}</span>`).join("")}</div>`; }
+    function drawCharts() {
+      if ($("#monthChart")) drawBar($("#monthChart"), ["الدخل","المصروفات","الأرباح"], [allIncome(), yearExpenses(new Date().getFullYear(), new Date().getMonth()), allIncome() - yearExpenses(new Date().getFullYear(), new Date().getMonth())], state.settings.chartColors);
+      if ($("#weekChart")) {
+        const vals = weekDays.map((_,i)=> Math.round((allIncome()/14) + (i*180)));
+        drawBar($("#weekChart"), weekDays, vals, state.settings.chartColors);
+      }
+    }
+    function drawBar(canvas, labels, values, colors) {
+      const dpr = window.devicePixelRatio || 1, rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
+      const c = canvas.getContext("2d"); c.scale(dpr, dpr); c.clearRect(0,0,rect.width,rect.height);
+      const pad = 36, max = Math.max(...values.map(v=>Math.abs(v)), 1), w = (rect.width - pad*2) / values.length;
+      c.strokeStyle = "#d9e2ec"; c.beginPath(); c.moveTo(pad, 20); c.lineTo(pad, rect.height - pad); c.lineTo(rect.width - 12, rect.height - pad); c.stroke();
+      labels.forEach((l,i) => {
+        const h = Math.max(4, Math.abs(values[i]) / max * (rect.height - 80));
+        c.fillStyle = colors[i % colors.length] || "#1285d9";
+        c.fillRect(pad + i*w + w*.18, rect.height - pad - h, w*.48, h);
+        c.fillStyle = "#344054"; c.textAlign = "center"; c.font = "12px Segoe UI"; c.fillText(l, pad + i*w + w*.42, rect.height - 12);
+        c.fillText(money(values[i]).replace(" ج.م",""), pad + i*w + w*.42, rect.height - pad - h - 8);
+      });
+    }
+
+    function incomeView() {
+      const groups = filteredGroups();
+      const tools = [
+        can("income","add") ? `<button id="addGroup">إضافة جروب</button>` : "",
+        can("income","edit") ? `<button id="renameGroup" class="ghost">تعديل اسم الجروب</button>` : "",
+        can("income","delete") ? `<button id="deleteGroup" class="danger">اختيار جروب للحذف</button>` : "",
+        can("income","add") ? `<button id="addInstallment" class="ghost">إضافة قسط</button>` : "",
+        can("income","print") ? `<button id="printGroup" class="ghost">طباعة الجروب</button>` : "",
+        can("income","print") ? `<button id="printAttendance" class="ghost">طباعة كشف التحضير</button>` : ""
+      ].join("");
+      return `<div class="section-head"><h3>${state.settings.incomeTitle}</h3><div class="toolbar no-print">${tools}</div></div>
+        <div class="tabs">
+          <button class="${incomeGroupFilter === "active" ? "active" : ""}" data-group-filter="active">الجروبات النشطة</button>
+          <button class="${incomeGroupFilter === "waiting" ? "active" : ""}" data-group-filter="waiting">انتظار البدء</button>
+          <button class="${incomeGroupFilter === "ended" ? "active" : ""}" data-group-filter="ended">الجروبات المنتهية</button>
+        </div>
+        <div class="panel"><div class="form-row">
+          <label>الجروب<select id="groupSelect">${groups.map(g=>`<option value="${g.id}">${g.name} - ${groupStatus(g).text}</option>`).join("")}</select></label>
+          <label>الكلية<input id="gCollege"></label><label>البداية<input id="gStart" type="date"></label><label>النهاية<input id="gEnd" type="date"></label><label>إجمالي المبلغ<input id="gTotal" inputmode="numeric"></label><label>عدد أيام المد<input id="extendDays" inputmode="numeric" value="7"></label><button id="saveGroup">حفظ</button><button id="extendGroup" class="warn">مد الجروب</button>
+        </div></div>
+        <div class="panel" style="margin-top:14px"><div class="toolbar no-print">${can("income","add") ? `<input id="studentName" placeholder="اسم الطالب"><input id="studentPhone" placeholder="رقم الهاتف"><button id="addStudent">إضافة طالب</button>` : ""}</div><div class="table-wrap" id="incomeTable"></div></div>`;
+    }
+    function filteredGroups() { return state.groups.filter(g => groupStatus(g).key === incomeGroupFilter); }
+    function selectedGroup() { return state.groups.find(g => g.id === ($("#groupSelect") || {}).value) || filteredGroups()[0]; }
+    function renderIncomeTable(g) {
+      if (!g) return $("#incomeTable").innerHTML = `<div class="empty">لا توجد جروبات</div>`;
+      $("#gCollege").value = g.college || ""; $("#gStart").value = g.start; $("#gEnd").value = g.end; $("#gTotal").value = g.total;
+      $("#incomeTable").innerHTML = `<table><thead><tr><th>م</th><th>اسم الطالب</th><th>رقم الهاتف</th>${state.settings.incomeColumns.map(c=>`<th>${c}</th>`).join("")}<th>إجمالي المدفوع</th><th>المتبقي</th>${can("income","print") ? `<th class="no-print">كشف</th>` : ""}${can("income","delete") ? `<th class="no-print">حذف</th>` : ""}</tr></thead><tbody>${g.students.map((s,i)=>`<tr data-st="${s.id}"><td>${i+1}</td><td>${can("income","edit") ? `<input class="student-name-input" data-field="name" value="${s.name}">` : s.name}</td><td>${can("income","edit") ? `<input class="student-phone-input" data-field="phone" value="${s.phone || ""}">` : (s.phone || "")}</td>${state.settings.incomeColumns.map(c=>`<td>${can("income","edit") ? `<input class="money-input" data-pay="${c}" inputmode="numeric" maxlength="5" value="${s.payments[c] || 0}">` : money(s.payments[c] || 0)}</td>`).join("")}<td>${money(totalPaid(s))}</td><td>${money(Number(g.total||0)-totalPaid(s))}</td>${can("income","print") ? `<td class="no-print"><button class="ghost" data-print-st="${s.id}">طباعة</button></td>` : ""}${can("income","delete") ? `<td class="no-print"><button class="danger" data-del-st="${s.id}">حذف</button></td>` : ""}</tr>`).join("")}</tbody></table>`;
+      bindZeroClear($("#incomeTable"));
+      bindZeroClear($("#gTotal").closest(".panel"));
+    }
+    function bindIncome() {
+      const target = focusTarget?.view === "income" ? focusTarget : null;
+      if (target?.groupId && $("#groupSelect")) $("#groupSelect").value = target.groupId;
+      const g = selectedGroup(); renderIncomeTable(g);
+      if (target?.studentId) markFocused(`[data-st="${target.studentId}"]`);
+      else if (target?.groupId) markFocused("#groupSelect");
+      if (target) focusTarget = null;
+      $$("[data-group-filter]").forEach(b => b.onclick = () => { incomeGroupFilter = b.dataset.groupFilter; renderApp(); });
+      if ($("#groupSelect")) $("#groupSelect").onchange = () => renderIncomeTable(selectedGroup());
+      if ($("#addGroup")) $("#addGroup").onclick = () => { if (!can("income","add")) return; const name = prompt("اسم الجروب"); if (!name) return; state.groups.push({ id: uid(), name, college: "", start: todayISO(), end: todayISO(), total: 0, students: [] }); save("إضافة جروب"); renderApp(); };
+      if ($("#renameGroup")) $("#renameGroup").onclick = () => { if (!can("income","edit")) return; const g = selectedGroup(); if (!g) return alert("لا يوجد جروب في هذا التصنيف"); const name = prompt("اسم الجروب", g.name); if (!name) return; g.name = name; save("تعديل اسم جروب"); renderApp(); };
+      if ($("#deleteGroup")) $("#deleteGroup").onclick = openDeleteGroupDialog;
+      $("#saveGroup").onclick = () => { if (!can("income","edit")) return alert("ليس لديك صلاحية تعديل"); const g = selectedGroup(); if (!g) return alert("لا يوجد جروب في هذا التصنيف"); Object.assign(g, { college: $("#gCollege").value, start: $("#gStart").value, end: $("#gEnd").value, total: Number(normalizeDigits($("#gTotal").value)||0) }); save("تعديل بيانات جروب"); renderApp(); };
+      $("#extendGroup").onclick = () => { if (!can("income","edit")) return alert("ليس لديك صلاحية تعديل"); const g = selectedGroup(); if (!g) return alert("لا يوجد جروب في هذا التصنيف"); const days = Math.max(1, Number(normalizeDigits($("#extendDays").value) || 1)); const d = new Date(g.end); d.setDate(d.getDate()+days); g.end = d.toISOString().slice(0,10); save(`مد ميعاد جروب ${days} يوم`); renderApp(); };
+      if ($("#addInstallment")) $("#addInstallment").onclick = () => { if (!can("income","add")) return; state.settings.incomeColumns.push(nextInstallmentName()); save("إضافة خانة قسط"); renderApp(); };
+      if ($("#addStudent")) $("#addStudent").onclick = () => { if (!can("income","add")) return; const g = selectedGroup(); if (!g) return alert("لا يوجد جروب في هذا التصنيف"); g.students.push({ id: uid(), name: $("#studentName").value || "طالب جديد", phone: $("#studentPhone").value, payments: {} }); save("إضافة طالب"); renderApp(); };
+      if ($("#printGroup")) $("#printGroup").onclick = () => { if (!can("income","print")) return; const g = selectedGroup(); if (g) printGroup(g); };
+      if ($("#printAttendance")) $("#printAttendance").onclick = () => { if (!can("income","print")) return; const g = selectedGroup(); if (g) printAttendance(g); };
+      $("#incomeTable").onchange = e => {
+        if (!can("income","edit")) return;
+        const tr = e.target.closest("tr"); if (!tr) return;
+        const st = selectedGroup().students.find(s => s.id === tr.dataset.st);
+        if (e.target.dataset.field) st[e.target.dataset.field] = e.target.value;
+        if (e.target.dataset.pay) st.payments[e.target.dataset.pay] = Number(normalizeDigits(e.target.value)||0);
+        save("تعديل بيانات طالب"); renderIncomeTable(selectedGroup());
+      };
+      $("#incomeTable").onclick = e => {
+        if (e.target.dataset.delSt && can("income","delete") && confirm("تأكيد حذف الطالب؟")) { const g = selectedGroup(); const st = g.students.find(s => s.id === e.target.dataset.delSt); trashItem("student", `${st.name} - ${g.name}`, { groupId: g.id, groupName: g.name, student: st }); g.students = g.students.filter(s => s.id !== e.target.dataset.delSt); save("نقل طالب لسلة المحذوفات"); renderApp(); }
+        if (e.target.dataset.printSt && can("income","print")) printStudent(selectedGroup(), selectedGroup().students.find(s => s.id === e.target.dataset.printSt));
+      };
+    }
+    function openDeleteGroupDialog() {
+      if (!can("income","delete")) return alert("ليس لديك صلاحية حذف");
+      if (!state.groups.length) return alert("لا توجد جروبات للحذف");
+      const box = document.createElement("div");
+      box.className = "modal-backdrop";
+      box.innerHTML = `<div class="modal">
+        <div class="section-head"><h3>حذف جروب بالكامل</h3><button class="ghost" type="button" data-close-delete>إغلاق</button></div>
+        <div class="panel">
+          <label>حدد الجروب المطلوب حذفه
+            <select id="deleteGroupSelect">${state.groups.map(g=>`<option value="${g.id}">${g.name} - ${groupStatus(g).text}</option>`).join("")}</select>
+          </label>
+          <p class="muted">الحذف نهائي ويشمل بيانات الطلاب والمدفوعات داخل الجروب.</p>
+        </div>
+        <div class="toolbar"><button id="confirmDeleteGroup" class="danger">حذف الجروب المحدد</button><button class="ghost" type="button" data-close-delete>إلغاء</button></div>
+      </div>`;
+      document.body.appendChild(box);
+      $$("[data-close-delete]", box).forEach(btn => btn.onclick = () => box.remove());
+      $("#confirmDeleteGroup", box).onclick = () => {
+        const groupId = $("#deleteGroupSelect", box).value;
+        const g = state.groups.find(x => x.id === groupId);
+        if (!g || !confirm(`تأكيد حذف الجروب بالكامل: ${g.name}؟`)) return;
+        trashItem("group", g.name, g);
+        state.groups = state.groups.filter(x => x.id !== groupId);
+        box.remove();
+        save("نقل جروب لسلة المحذوفات");
+        renderApp();
+      };
+    }
+
+    function inventoryView() {
+      ensureInventory();
+      const low = state.inventory.filter(item => Number(item.inStock || 0) <= 5);
+      return `<div class="section-head"><h3>${state.settings.inventoryTitle || "المخزون"}</h3><div class="toolbar">${can("inventory","add") ? `<button id="addInventory">إضافة صنف</button>` : ""}</div></div>
+        ${low.length ? `<div class="panel alert">تنبيه: ${low.map(x => x.name).join("، ")} كميتها 5 أو أقل.</div>` : ""}
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>م</th><th>اسم الصنف</th><th>الموجود</th><th>المنصرف</th><th>إجمالي العدد</th><th>ملاحظات</th>${can("inventory","delete") ? `<th class="no-print">حذف</th>` : ""}</tr></thead>
+        <tbody>${state.inventory.map((item, i) => `<tr data-inv="${item.id}" class="${Number(item.inStock || 0) <= 5 ? "low-row" : ""}">
+          <td>${i + 1}</td>
+          <td>${can("inventory","edit") ? `<input data-inv-field="name" value="${item.name || ""}">` : item.name}</td>
+          <td>${stockStepper("inStock", item.inStock, can("inventory","edit"))}</td>
+          <td>${stockStepper("issued", item.issued, can("inventory","edit"))}</td>
+          <td><strong>${inventoryTotal(item)}</strong></td>
+          <td>${can("inventory","edit") ? `<input data-inv-field="notes" value="${item.notes || ""}">` : (item.notes || "")}</td>
+          ${can("inventory","delete") ? `<td class="no-print"><button class="danger" data-del-inv="${item.id}">حذف</button></td>` : ""}
+        </tr>`).join("")}</tbody></table></div></div>`;
+    }
+    function stockStepper(field, value, editable) {
+      if (!editable) return Number(value || 0);
+      return `<div class="stepper"><button class="ghost icon" data-step-field="${field}" data-step="-1">−</button><input data-inv-field="${field}" inputmode="numeric" value="${Number(value || 0)}"><button class="ghost icon" data-step-field="${field}" data-step="1">+</button></div>`;
+    }
+    function bindInventory() {
+      ensureInventory();
+      if (focusTarget?.view === "inventory" && focusTarget.inventoryId) {
+        markFocused(`[data-inv="${focusTarget.inventoryId}"]`);
+        focusTarget = null;
+      }
+      if ($("#addInventory")) $("#addInventory").onclick = () => {
+        if (!can("inventory","add")) return;
+        const name = prompt("اسم الصنف الموجود بالمخزن");
+        if (!name) return;
+        state.inventory.push({ id: uid(), name, inStock: 0, issued: 0, notes: "" });
+        save("إضافة صنف مخزون");
+        renderApp();
+      };
+      $(".content").onchange = e => {
+        const tr = e.target.closest("[data-inv]");
+        if (!tr || !e.target.dataset.invField || !can("inventory","edit")) return;
+        const item = state.inventory.find(x => x.id === tr.dataset.inv);
+        const field = e.target.dataset.invField;
+        item[field] = field === "name" || field === "notes" ? e.target.value : Math.max(0, Number(normalizeDigits(e.target.value) || 0));
+        save("تعديل المخزون");
+        renderApp();
+      };
+      $(".content").onclick = e => {
+        const tr = e.target.closest("[data-inv]");
+        if (e.target.dataset.stepField && tr && can("inventory","edit")) {
+          const item = state.inventory.find(x => x.id === tr.dataset.inv);
+          const field = e.target.dataset.stepField;
+          item[field] = Math.max(0, Number(item[field] || 0) + Number(e.target.dataset.step));
+          save("تعديل كمية المخزون");
+          renderApp();
+        }
+        if (e.target.dataset.delInv && can("inventory","delete") && confirm("تأكيد حذف الصنف من المخزون؟")) {
+          const item = state.inventory.find(x => x.id === e.target.dataset.delInv);
+          trashItem("inventory", item.name, item);
+          state.inventory = state.inventory.filter(x => x.id !== e.target.dataset.delInv);
+          save("نقل صنف مخزون لسلة المحذوفات");
+          renderApp();
+        }
+      };
+    }
+
+    function maintenanceView() {
+      ensureMaintenance();
+      const devices = visibleMaintenanceDevices(expenseYear, expenseMonth);
+      return `<div class="section-head"><h3>${state.settings.maintenanceTitle || "صيانة الأجهزة"}</h3><div class="toolbar"><button id="prevMaint" class="ghost">‹</button><label>الشهر<select id="maintMonth">${months.map((m,i)=>`<option value="${i}" ${i === expenseMonth ? "selected" : ""}>${m}</option>`).join("")}</select></label><button id="nextMaint" class="ghost">›</button><label>السنة<input id="maintYear" type="number" value="${expenseYear}"></label><button id="loadMaint">عرض</button>${can("maintenance","add") ? `<button id="addDevice">إضافة جهاز</button>` : ""}${can("maintenance","print") ? `<button id="printMaintenance" class="ghost">طباعة كشف صيانة الأجهزة</button>` : ""}</div></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>م</th><th>اسم الجهاز</th><th>تحت الصيانة</th><th>تمت صيانته</th><th>إجمالي العدد</th><th>ملاحظات</th>${can("maintenance","delete") ? `<th class="no-print">حذف</th>` : ""}</tr></thead>
+        <tbody>${devices.map((device, i) => { const r = maintenanceRecord(device.id, expenseYear, expenseMonth); return `<tr data-device="${device.id}">
+          <td>${i + 1}</td>
+          <td>${can("maintenance","edit") ? `<input data-device-name value="${device.name || ""}">` : device.name}</td>
+          <td>${maintenanceStepper("under", r.under, can("maintenance","edit"))}</td>
+          <td>${maintenanceStepper("done", r.done, can("maintenance","edit"))}</td>
+          <td><strong>${Number(r.under || 0) + Number(r.done || 0)}</strong></td>
+          <td>${can("maintenance","edit") ? `<input data-maint-field="notes" value="${r.notes || ""}">` : (r.notes || "")}</td>
+          ${can("maintenance","delete") ? `<td class="no-print"><button class="danger" data-del-device="${device.id}">حذف</button></td>` : ""}
+        </tr>`; }).join("")}</tbody></table></div></div>`;
+    }
+    function maintenanceStepper(field, value, editable) {
+      if (!editable) return Number(value || 0);
+      return `<div class="stepper"><button class="ghost icon" data-maint-step-field="${field}" data-step="-1">−</button><input data-maint-field="${field}" inputmode="numeric" value="${Number(value || 0)}"><button class="ghost icon" data-maint-step-field="${field}" data-step="1">+</button></div>`;
+    }
+    function bindMaintenance() {
+      ensureMaintenance();
+      if (focusTarget?.view === "maintenance" && focusTarget.deviceId) {
+        markFocused(`[data-device="${focusTarget.deviceId}"]`);
+        focusTarget = null;
+      }
+      const reloadMonth = () => { expenseMonth = Number($("#maintMonth").value); expenseYear = Number(normalizeDigits($("#maintYear").value) || expenseYear); renderApp(); };
+      $("#prevMaint").onclick = () => { expenseMonth = (expenseMonth + 11) % 12; if (expenseMonth === 11) expenseYear--; renderApp(); };
+      $("#nextMaint").onclick = () => { expenseMonth = (expenseMonth + 1) % 12; if (expenseMonth === 0) expenseYear++; renderApp(); };
+      $("#loadMaint").onclick = reloadMonth;
+      if ($("#addDevice")) $("#addDevice").onclick = () => {
+        if (!can("maintenance","add")) return;
+        const name = prompt("اسم الجهاز");
+        if (!name) return;
+        state.maintenanceDevices.push({ id: uid(), name, createdYear: expenseYear, createdMonth: expenseMonth });
+        save("إضافة جهاز صيانة");
+        renderApp();
+      };
+      if ($("#printMaintenance")) $("#printMaintenance").onclick = () => printMaintenanceReport(expenseYear, expenseMonth);
+      $(".content").onchange = e => {
+        const tr = e.target.closest("[data-device]");
+        if (!tr || !can("maintenance","edit")) return;
+        const device = state.maintenanceDevices.find(x => x.id === tr.dataset.device);
+        const rec = maintenanceRecord(tr.dataset.device, expenseYear, expenseMonth);
+        if (e.target.dataset.deviceName !== undefined) device.name = e.target.value;
+        if (e.target.dataset.maintField) {
+          const field = e.target.dataset.maintField;
+          rec[field] = field === "notes" ? e.target.value : Math.max(0, Number(normalizeDigits(e.target.value) || 0));
+        }
+        save("تعديل صيانة الأجهزة");
+        renderApp();
+      };
+      $(".content").onclick = e => {
+        const tr = e.target.closest("[data-device]");
+        if (e.target.dataset.maintStepField && tr && can("maintenance","edit")) {
+          const rec = maintenanceRecord(tr.dataset.device, expenseYear, expenseMonth);
+          const field = e.target.dataset.maintStepField;
+          rec[field] = Math.max(0, Number(rec[field] || 0) + Number(e.target.dataset.step));
+          save("تعديل عدد صيانة الأجهزة");
+          renderApp();
+        }
+        if (e.target.dataset.delDevice && can("maintenance","delete") && confirm("تأكيد حذف الجهاز من هذا الشهر وما بعده؟")) {
+          const device = state.maintenanceDevices.find(x => x.id === e.target.dataset.delDevice);
+          trashItem("maintenanceDevice", device.name, device);
+          device.deletedFrom = { year: expenseYear, month: expenseMonth };
+          save("حذف جهاز من الصيانة");
+          renderApp();
+        }
+      };
+    }
+
+    function expensesView() {
+      return `<div class="section-head"><h3>${state.settings.expensesTitle}</h3><div class="toolbar"><button id="prevMonth" class="ghost">‹</button><label>الشهر<select id="expMonth">${months.map((m,i)=>`<option value="${i}" ${i === expenseMonth ? "selected" : ""}>${m}</option>`).join("")}</select></label><button id="nextMonth" class="ghost">›</button><label>السنة<input id="expYear" type="number" value="${expenseYear}"></label><button id="loadExp">عرض</button><button id="toggleYearExp" class="ghost">${expensesYearMode ? "إخفاء السنة" : "عرض السنة كلها"}</button></div></div><div class="panel"><div class="table-wrap" id="expensesPanel"></div></div><div class="panel ${expensesYearMode ? "" : "hidden"}" style="margin-top:14px"><h3>بيانات السنة كلها</h3><div class="table-wrap" id="expensesYearPanel"></div></div>`;
+    }
+    function renderExpenses(year, month = expenseMonth) {
+      const row = ((state.expenses[year] || {})[month] || {});
+      const total = state.settings.expenseFields.reduce((s,f)=>s+Number(row[f]||0),0);
+      $("#expMonth").value = month;
+      $("#expensesPanel").innerHTML = `<table><thead><tr><th>البند</th><th>المبلغ</th></tr></thead><tbody>${state.settings.expenseFields.map(f=>`<tr><th>${f}</th><td>${can("expenses","edit") || can("expenses","add") ? `<input class="money-input" data-y="${year}" data-m="${month}" data-exp="${f}" inputmode="numeric" maxlength="7" value="${row[f] || 0}">` : money(row[f] || 0)}</td></tr>`).join("")}<tr><th>ملاحظات</th><td>${can("expenses","edit") || can("expenses","add") ? `<input data-y="${year}" data-m="${month}" data-note value="${row.notes || ""}">` : (row.notes || "")}</td></tr><tr><th>إجمالي الشهر</th><td><b>${money(total)}</b></td></tr>${can("expenses","delete") ? `<tr><th>حذف</th><td><button class="danger" data-del-exp="${year}:${month}">حذف مصروفات الشهر</button></td></tr>` : ""}</tbody></table>`;
+      if (expensesYearMode) renderExpensesYear(year);
+    }
+    function renderExpensesYear(year) {
+      const fieldTotals = state.settings.expenseFields.map(f => months.reduce((sum, _, i) => {
+        const row = ((state.expenses[year] || {})[i] || {});
+        return sum + Number(row[f] || 0);
+      }, 0));
+      const yearTotal = fieldTotals.reduce((a,b)=>a+b,0);
+      $("#expensesYearPanel").innerHTML = `<table><thead><tr><th>الشهر</th>${state.settings.expenseFields.map(f=>`<th>${f}</th>`).join("")}<th>الإجمالي</th><th>ملاحظات</th></tr></thead><tbody>${months.map((m,i)=> {
+        const row = ((state.expenses[year] || {})[i] || {});
+        const total = state.settings.expenseFields.reduce((s,f)=>s+Number(row[f]||0),0);
+        return `<tr><th>${m}</th>${state.settings.expenseFields.map(f=>`<td>${money(row[f] || 0)}</td>`).join("")}<td><b>${money(total)}</b></td><td>${row.notes || ""}</td></tr>`;
+      }).join("")}<tr><th>الإجمالي</th>${fieldTotals.map(v=>`<td><b>${money(v)}</b></td>`).join("")}<td><b>${money(yearTotal)}</b></td><td></td></tr></tbody></table>`;
+    }
+    function bindExpenses() {
+      renderExpenses(expenseYear, expenseMonth);
+      $("#prevMonth").onclick = () => {
+        if (expenseMonth === 0) { expenseMonth = 11; expenseYear -= 1; } else { expenseMonth -= 1; }
+        $("#expYear").value = expenseYear;
+        $("#expMonth").value = expenseMonth;
+        renderExpenses(expenseYear, expenseMonth); bindExpensesPanel();
+      };
+      $("#nextMonth").onclick = () => {
+        if (expenseMonth === 11) { expenseMonth = 0; expenseYear += 1; } else { expenseMonth += 1; }
+        $("#expYear").value = expenseYear;
+        $("#expMonth").value = expenseMonth;
+        renderExpenses(expenseYear, expenseMonth); bindExpensesPanel();
+      };
+      $("#expMonth").onchange = () => { expenseMonth = Number($("#expMonth").value); renderExpenses(expenseYear, expenseMonth); bindExpensesPanel(); };
+      $("#loadExp").onclick = () => { expenseYear = Number($("#expYear").value) || new Date().getFullYear(); expenseMonth = Number($("#expMonth").value); renderExpenses(expenseYear, expenseMonth); bindExpensesPanel(); };
+      $("#toggleYearExp").onclick = () => { expensesYearMode = !expensesYearMode; renderApp(); };
+      bindExpensesPanel();
+    }
+    function bindExpensesPanel() {
+      bindZeroClear($("#expensesPanel"));
+      $("#expensesPanel").onchange = e => {
+        if (!can("expenses","edit") && !can("expenses","add")) return;
+        const y = e.target.dataset.y, m = e.target.dataset.m; if (!y) return;
+        state.expenses[y] ||= {}; state.expenses[y][m] ||= {};
+        if (e.target.dataset.exp) state.expenses[y][m][e.target.dataset.exp] = Number(normalizeDigits(e.target.value)||0);
+        if (e.target.dataset.note !== undefined) state.expenses[y][m].notes = e.target.value;
+        save("تعديل مصروفات"); renderExpenses(Number(y), Number(m)); bindExpensesPanel();
+      };
+      $("#expensesPanel").onclick = e => {
+        if (e.target.dataset.delExp && can("expenses","delete") && confirm("تأكيد حذف مصروفات الشهر؟")) {
+          const [y,m] = e.target.dataset.delExp.split(":");
+          const row = structuredClone((state.expenses[y] || {})[m] || {});
+          trashItem("expenses", `مصروفات ${months[Number(m)]} ${y}`, { year: y, month: m, row });
+          if (state.expenses[y]) delete state.expenses[y][m];
+          save("نقل مصروفات شهر لسلة المحذوفات"); renderExpenses(Number(y), Number(m)); bindExpensesPanel();
+        }
+      };
+    }
+    function bindZeroClear(scope = document) {
+      $$("input[inputmode='numeric']", scope).forEach(input => {
+        input.onfocus = () => { if (normalizeDigits(input.value) === "0") input.value = ""; };
+        input.onblur = () => { if (!normalizeDigits(input.value).trim()) input.value = "0"; };
+      });
+    }
+
+    function trashView() {
+      if (!can("trash","view")) return `<div class="empty">غير مسموح</div>`;
+      const typeLabel = { group: "جروب", student: "طالب", expenses: "مصروفات", user: "مستخدم" };
+      return `<div class="section-head"><h3>سلة المحذوفات</h3><div class="toolbar">${can("trash","delete") ? `<button id="emptyTrash" class="danger">تفريغ السلة</button>` : ""}</div></div>
+      <div class="panel"><div class="table-wrap"><table><thead><tr><th>النوع</th><th>الاسم</th><th>الحذف بواسطة</th><th>وقت الحذف</th><th>إجراء</th></tr></thead><tbody>${(state.trash || []).map(item=>`<tr><td>${typeLabel[item.type] || item.type}</td><td>${item.label}</td><td>${item.by || ""}</td><td>${new Date(item.deletedAt).toLocaleString("ar-EG")}</td><td>${can("trash","edit") ? `<button data-restore="${item.id}">استعادة</button>` : ""}</td></tr>`).join("")}</tbody></table></div>${!(state.trash || []).length ? `<div class="empty">السلة فارغة</div>` : ""}</div>`;
+    }
+    function bindTrash() {
+      if ($("#emptyTrash")) $("#emptyTrash").onclick = () => { if (confirm("تأكيد تفريغ سلة المحذوفات؟")) { state.trash = []; save("تفريغ سلة المحذوفات"); renderApp(); } };
+      $("[data-restore]")?.closest(".table-wrap")?.addEventListener("click", e => {
+        if (!e.target.dataset.restore || !can("trash","edit")) return;
+        const item = state.trash.find(x => x.id === e.target.dataset.restore);
+        if (!item) return;
+        restoreTrash(item);
+        save("استعادة عنصر من سلة المحذوفات");
+        renderApp();
+      });
+    }
+
+    function searchView() {
+      return `<div class="section-head"><h3>${state.settings.searchTitle}</h3></div><div class="panel"><div class="tabs"><button class="active" data-search-mode="student">بحث باسم طالب</button><button data-search-mode="group">بحث باسم جروب</button><button data-search-mode="inventory">بحث باسم صنف</button><button data-search-mode="maintenance">بحث باسم جهاز</button></div><input id="searchBox" placeholder="اكتب الاسم للبحث"><div id="searchResults" class="grid cards" style="margin-top:14px"></div></div>`;
+    }
+    function bindSearch() {
+      let mode = "student";
+      $$("[data-search-mode]").forEach(b => b.onclick = () => {
+        mode = b.dataset.searchMode;
+        $$("[data-search-mode]").forEach(x=>x.classList.remove("active"));
+        b.classList.add("active");
+        $("#searchBox").dispatchEvent(new Event("input"));
+      });
+      $("#searchBox").oninput = () => {
+        const q = $("#searchBox").value.trim();
+        if (!q) return $("#searchResults").innerHTML = "";
+        if (mode === "student") {
+          const rows = [];
+          state.groups.forEach(g => (g.students || []).filter(s => (s.name || "").includes(q)).forEach(s => rows.push({g,s})));
+          $("#searchResults").innerHTML = rows.map(({g,s})=>`<div class="card result-card" data-open-st="${g.id}:${s.id}"><b>${s.name}</b><p>${g.name} - ${groupStatus(g).text}</p><p>${money(totalPaid(s))} مدفوع</p></div>`).join("") || `<div class="empty">لا توجد نتائج</div>`;
+        } else if (mode === "group") {
+          const rows = state.groups.filter(g => (g.name || "").includes(q));
+          $("#searchResults").innerHTML = rows.map(g=>`<div class="card result-card" data-open-group="${g.id}"><b>${g.name}</b><p>${groupStatus(g).text}</p><p>${(g.students || []).length} طالب</p></div>`).join("") || `<div class="empty">لا توجد نتائج</div>`;
+        } else if (mode === "inventory") {
+          ensureInventory();
+          const rows = state.inventory.filter(item => (item.name || "").includes(q));
+          $("#searchResults").innerHTML = rows.map(item=>`<div class="card result-card" data-open-inv="${item.id}"><b>${item.name}</b><p>الموجود: ${Number(item.inStock || 0)} - المنصرف: ${Number(item.issued || 0)}</p><p>الإجمالي: ${inventoryTotal(item)}</p></div>`).join("") || `<div class="empty">لا توجد نتائج</div>`;
+        } else {
+          ensureMaintenance();
+          const rows = state.maintenanceDevices.filter(device => (device.name || "").includes(q));
+          $("#searchResults").innerHTML = rows.map(device=>`<div class="card result-card" data-open-device="${device.id}"><b>${device.name}</b><p>صيانة الأجهزة</p></div>`).join("") || `<div class="empty">لا توجد نتائج</div>`;
+        }
+      };
+      $("#searchResults").onclick = e => {
+        const card = e.target.closest(".result-card"); if (!card) return;
+        if (card.dataset.openSt) {
+          const [gid,sid] = card.dataset.openSt.split(":");
+          const g = state.groups.find(x=>x.id===gid);
+          if (!g) return;
+          incomeGroupFilter = groupStatus(g).key;
+          focusTarget = { view: "income", groupId: gid, studentId: sid };
+          view = "income";
+          renderApp();
+        }
+        if (card.dataset.openGroup) {
+          const g = state.groups.find(x=>x.id===card.dataset.openGroup);
+          if (!g) return;
+          incomeGroupFilter = groupStatus(g).key;
+          focusTarget = { view: "income", groupId: g.id };
+          view = "income";
+          renderApp();
+        }
+        if (card.dataset.openInv) {
+          focusTarget = { view: "inventory", inventoryId: card.dataset.openInv };
+          view = "inventory";
+          renderApp();
+        }
+        if (card.dataset.openDevice) {
+          focusTarget = { view: "maintenance", deviceId: card.dataset.openDevice };
+          view = "maintenance";
+          renderApp();
+        }
+      };
+    }
+    function openStudentDetail(g, s) {
+      $("#searchDetail").innerHTML = `<div class="panel"><div class="section-head"><h3>${s.name}</h3><button id="printFoundStudent">طباعة</button></div><p><b>الهاتف:</b> ${s.phone || ""}</p><p><b>الجروب:</b> ${g.name}</p><p><b>الحالة:</b> ${groupStatus(g).text}</p><p><b>إجمالي المدفوع:</b> ${money(totalPaid(s))}</p><p><b>المتبقي:</b> ${money(Number(g.total || 0) - totalPaid(s))}</p></div>`;
+      $("#printFoundStudent").onclick = () => printStudent(g, s);
+    }
+    function openGroupDetail(g) {
+      $("#searchDetail").innerHTML = `<div class="panel"><div class="section-head"><h3>${g.name}</h3><button id="printFoundGroup">طباعة</button></div><p><b>الكلية:</b> ${g.college || ""}</p><p><b>من:</b> ${g.start} <b>إلى:</b> ${g.end}</p><p><b>الحالة:</b> ${groupStatus(g).text}</p><p><b>عدد الطلبة:</b> ${g.students.length}</p></div>`;
+      $("#printFoundGroup").onclick = () => printGroup(g);
+    }
+
+    function usersView() {
+      if (!can("users")) return `<div class="empty">غير مسموح</div>`;
+      const signupCount = state.signupRequests.length;
+      const resetCount = state.resetRequests.length;
+      return `<div class="section-head"><h3>${state.settings.usersTitle}</h3></div><div class="tabs"><button class="active" data-u-tab="current">المستخدمين الحاليين</button>${can("users","add") ? `<button data-u-tab="add">إضافة مستخدم جديد</button>` : ""}<button data-u-tab="requests">الطلبات المقدمة ${signupCount ? `<em class="count-badge">${signupCount}</em>` : ""}</button><button data-u-tab="reset">إعادة تعيين كلمة المرور ${resetCount ? `<em class="count-badge">${resetCount}</em>` : ""}</button><button data-u-tab="activity">سجل النشاطات</button></div><div id="usersPanel"></div>`;
+    }
+    function bindUsers(tab = "current") {
+      const draw = t => {
+        if (t === "current") $("#usersPanel").innerHTML = `<div class="table-wrap"><table><thead><tr><th>الاسم</th><th>اليوزر</th><th>الدور</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>${state.users.map(u=>`<tr><td>${u.fullName}</td><td>${u.username}</td><td>${u.role}</td><td>${u.suspended ? "معلق" : "نشط"}</td><td>${can("users","edit") ? `<button data-suspend="${u.id}" class="warn">${u.suspended ? "تنشيط" : "تعليق"}</button> <button data-perm="${u.id}" class="ghost">صلاحيات</button>` : ""} ${can("users","delete") && u.id !== "admin" ? `<button data-del-user="${u.id}" class="danger">حذف</button>` : ""}</td></tr>`).join("")}</tbody></table></div>`;
+        if (t === "add") {
+          $("#usersPanel").innerHTML = `<form class="panel" id="addUserForm">
+            <h3>إضافة مستخدم جديد</h3>
+            <div class="form-row">
+              <label>الاسم بالكامل<input id="newFull" required></label>
+              <label>اسم المستخدم<input id="newUsername" pattern="[A-Za-z]+" required></label>
+              ${passwordField("newPassword", "كلمة المرور")}
+              ${passwordField("newPassword2", "تأكيد كلمة المرور")}
+            </div>
+            <div class="toolbar"><button type="button" class="ghost" id="newUserPerms">تحديد الصلاحيات</button><button>حفظ المستخدم</button></div>
+          </form>`;
+          bindAddUserForm();
+        }
+        if (t === "requests") $("#usersPanel").innerHTML = state.signupRequests.map(r=>`<div class="panel"><b>${r.fullName}</b><p>${r.username}</p><p class="muted">${r.device || "جهاز غير محدد"}</p><button data-accept="${r.id}">قبول</button> <button data-reject="${r.id}" class="danger">رفض</button></div>`).join("") || `<div class="empty">لا توجد طلبات</div>`;
+        if (t === "reset") $("#usersPanel").innerHTML = state.resetRequests.map(r=>`<div class="panel"><b>${r.fullName}</b><p>${r.username}</p><p class="muted">${r.device || "جهاز غير محدد"}</p><input placeholder="كلمة مرور مؤقتة" data-temp-input="${r.id}"><button data-temp="${r.id}">حفظ</button> <button data-reject-reset="${r.id}" class="danger">رفض</button></div>`).join("") || `<div class="empty">لا توجد طلبات</div>`;
+        if (t === "activity") $("#usersPanel").innerHTML = activityView();
+      };
+      draw(tab);
+      $$("[data-u-tab]").forEach(b => b.onclick = () => { $$("[data-u-tab]").forEach(x=>x.classList.remove("active")); b.classList.add("active"); draw(b.dataset.uTab); });
+      $("#usersPanel").onclick = e => {
+        if (e.target.dataset.period) renderActivity(e.target.dataset.period);
+        if (e.target.dataset.suspend) { const u=state.users.find(x=>x.id===e.target.dataset.suspend); if (u.id !== "admin") u.suspended=!u.suspended; save("تغيير حالة مستخدم"); draw("current"); }
+        if (e.target.dataset.delUser && e.target.dataset.delUser !== "admin" && can("users","delete") && confirm("تأكيد حذف المستخدم؟")) { const u = state.users.find(x=>x.id===e.target.dataset.delUser); trashItem("user", u.fullName, u); state.users=state.users.filter(u=>u.id!==e.target.dataset.delUser); save("نقل مستخدم لسلة المحذوفات"); draw("current"); }
+        if (e.target.dataset.accept && can("users","add")) { const r=state.signupRequests.find(x=>x.id===e.target.dataset.accept); state.users.push({ id: uid(), fullName:r.fullName, username:r.username, password:r.password, role:"مستخدم", suspended:false, failed:0, permissions:defaultPermissions() }); state.signupRequests=state.signupRequests.filter(x=>x.id!==r.id); clearRequestNotice(r.id, "signup"); save("قبول مستخدم جديد"); renderApp(); }
+        if (e.target.dataset.reject) { clearRequestNotice(e.target.dataset.reject, "signup"); state.signupRequests=state.signupRequests.filter(x=>x.id!==e.target.dataset.reject); save("رفض مستخدم جديد"); renderApp(); }
+        if (e.target.dataset.temp) { const r=state.resetRequests.find(x=>x.id===e.target.dataset.temp); const u=state.users.find(x=>x.username===r.username); u.tempPassword = normalizeDigits($(`[data-temp-input="${r.id}"]`).value); u.mustChangePassword = true; state.resetRequests=state.resetRequests.filter(x=>x.id!==r.id); clearRequestNotice(r.id, "reset"); save("تعيين كلمة مرور مؤقتة"); renderApp(); }
+        if (e.target.dataset.rejectReset) { clearRequestNotice(e.target.dataset.rejectReset, "reset"); state.resetRequests=state.resetRequests.filter(x=>x.id!==e.target.dataset.rejectReset); save("رفض إعادة كلمة مرور"); renderApp(); }
+        if (e.target.dataset.perm) openPermDialog(e.target.dataset.perm);
+      };
+    }
+    function bindAddUserForm() {
+      bindPasswordEyes();
+      $("#newUserPerms").onclick = () => openPermDialog("new");
+      $("#addUserForm").onsubmit = e => {
+        e.preventDefault();
+        const fullName = $("#newFull").value.trim();
+        const username = $("#newUsername").value.trim();
+        const password = normalizeDigits($("#newPassword").value.trim());
+        const password2 = normalizeDigits($("#newPassword2").value.trim());
+        if (fullName.split(/\s+/).length < 2) return alert("اكتب الاسم بالكامل");
+        if (state.users.some(u => u.username === username)) return alert("اسم المستخدم موجود بالفعل");
+        if (password.length < 4 || password !== password2) return alert("راجع كلمة المرور وتأكيدها");
+        state.users.push({ id: uid(), fullName, username, password, role: "مستخدم", suspended: false, tempPassword: "", mustChangePassword: false, failed: 0, permissions: clonePermissions(newUserPermissions) });
+        newUserPermissions = defaultPermissions();
+        save("إضافة مستخدم جديد");
+        renderApp();
+      };
+    }
+    function activityView() {
+      return `<div class="tabs">${[
+        ["today","اليوم الحالي"],["yesterday","اليوم السابق"],["thisWeek","الأسبوع الحالي"],["lastWeek","الأسبوع السابق"],["thisMonth","الشهر الحالي"],["lastMonth","الشهر السابق"],["thisYear","السنة الحالية"],["lastYear","السنة السابقة"]
+      ].map((p,i)=>`<button class="${i===0?"active":""}" data-period="${p[0]}">${p[1]}</button>`).join("")}</div><div id="activityPanel"></div>`;
+    }
+    function inPeriod(date, period) {
+      const d = new Date(date), now = new Date();
+      const day = 24*60*60*1000;
+      const startDay = x => new Date(x.getFullYear(), x.getMonth(), x.getDate());
+      if (period === "today") return startDay(d).getTime() === startDay(now).getTime();
+      if (period === "yesterday") return startDay(d).getTime() === startDay(now).getTime() - day;
+      if (period === "thisMonth") return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+      if (period === "lastMonth") { const lm = new Date(now.getFullYear(), now.getMonth()-1, 1); return d.getMonth() === lm.getMonth() && d.getFullYear() === lm.getFullYear(); }
+      if (period === "thisYear") return d.getFullYear() === now.getFullYear();
+      if (period === "lastYear") return d.getFullYear() === now.getFullYear() - 1;
+      const weekStart = startDay(new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay()));
+      if (period === "thisWeek") return d >= weekStart && d < new Date(weekStart.getTime() + 7*day);
+      if (period === "lastWeek") return d >= new Date(weekStart.getTime() - 7*day) && d < weekStart;
+      return true;
+    }
+    function renderActivity(period) {
+      $$("[data-period]").forEach(b=>b.classList.toggle("active", b.dataset.period === period));
+      const rows = state.activity.filter(a => inPeriod(a.at, period));
+      $("#activityPanel").innerHTML = `<div class="table-wrap"><table><thead><tr><th>المستخدم</th><th>التاريخ والوقت</th><th>العملية</th><th>الجهاز</th></tr></thead><tbody>${rows.map(a=>`<tr><td>${a.user}</td><td>${new Date(a.at).toLocaleString("ar-EG")}</td><td>${a.action}</td><td>${a.device}</td></tr>`).join("")}</tbody></table></div>`;
+    }
+    function openPermDialog(userId) {
+      const isNew = userId === "new";
+      const u = isNew ? null : state.users.find(x=>x.id===userId);
+      const permissions = clonePermissions(isNew ? newUserPermissions : u.permissions);
+      const ops = [["view","عرض فقط"],["add","إضافة فقط"],["print","طباعة فقط"],["edit","تعديل فقط"],["delete","حذف فقط"]];
+      const areaBox = (area, label) => `<div class="perm-card"><h4>${label}</h4>${ops.map(([op, text])=>`<label><input data-perm-area="${area}" data-perm-op="${op}" type="checkbox" ${permissions[area]?.[op] ? "checked" : ""}> ${text}</label>`).join("")}</div>`;
+      const box = document.createElement("div");
+      box.className = "modal-backdrop";
+      box.innerHTML = `<div class="modal">
+        <div class="section-head"><h3>${isNew ? "صلاحيات المستخدم الجديد" : `صلاحيات ${u.fullName}`}</h3><button class="ghost" type="button" data-close-perms>إغلاق</button></div>
+        <div class="perm-grid">
+          <div class="perm-card"><h4>الصفحات</h4>
+            <label><input id="permFull" type="checkbox" ${permissions.fullAccess ? "checked" : ""}> صلاحيات كاملة لكل البرنامج عدا الإعدادات</label>
+            <label><input id="permDashboard" type="checkbox" ${permissions.dashboard ? "checked" : ""}> عرض الرئيسية</label>
+            <p class="muted">الإعدادات تظهر للأدمن الرئيسي فقط.</p>
+          </div>
+          ${areaBox("income", "الدخل")}
+          ${areaBox("expenses", "المصروفات")}
+          ${areaBox("inventory", "المخزون")}
+          ${areaBox("maintenance", "صيانة الأجهزة")}
+          ${areaBox("search", "البحث")}
+          ${areaBox("users", "إدارة المستخدمين")}
+          ${areaBox("trash", "سلة المحذوفات")}
+        </div>
+        <div class="toolbar"><button id="savePerms">حفظ الصلاحيات</button><button class="ghost" type="button" data-close-perms>إلغاء</button></div>
+      </div>`;
+      document.body.appendChild(box);
+      const syncFull = () => {
+        const checked = $("#permFull", box).checked;
+        $$("[data-perm-area]", box).forEach(i => i.checked = checked);
+        $("#permDashboard", box).checked = checked || $("#permDashboard", box).checked;
+      };
+      $("#permFull", box).onchange = syncFull;
+      $$("[data-close-perms]", box).forEach(btn => btn.onclick = () => box.remove());
+      $("#savePerms", box).onclick = () => {
+        const area = name => Object.fromEntries(ops.map(([op]) => [op, !!$(`[data-perm-area="${name}"][data-perm-op="${op}"]`, box)?.checked]));
+        const updated = {
+          fullAccess: $("#permFull", box).checked,
+          dashboard: $("#permDashboard", box).checked,
+          income: area("income"),
+          expenses: area("expenses"),
+          inventory: area("inventory"),
+          maintenance: area("maintenance"),
+          search: area("search"),
+          users: area("users"),
+          trash: area("trash")
+        };
+        if (isNew) {
+          newUserPermissions = updated;
+        } else {
+          u.permissions = updated;
+          save("تعديل صلاحيات مستخدم");
+        }
+        box.remove();
+      };
+    }
+
+    function settingsView() {
+      if (currentUser.id !== "admin") return `<div class="empty">غير مسموح</div>`;
+      return `<div class="section-head"><h3>${state.settings.settingsTitle}</h3><button id="saveSettings">حفظ كل الإعدادات</button></div>
+      <div class="grid two">
+        <div class="panel"><h3>هوية البرنامج</h3><div class="form-row">
+          <label>لوجو تسجيل الدخول والبرنامج<input id="setLogo" type="file" accept="image/*"></label>
+          <label>خلفية البرنامج الطبية<input id="setBg" type="file" accept="image/*"></label>
+          <label>اسم الشركة<input id="setCompany" value="${state.settings.company}"></label>
+          <label>رسالة الترحيب<input id="setWelcome" value="${state.settings.welcome}"></label>
+          <label>محاولات الدخول الفاشلة<input id="setFail" inputmode="numeric" value="${state.settings.failLimit}"></label>
+          <label>مدة الاسبلاش بالثواني<input id="setSplashDuration" inputmode="numeric" value="${state.settings.splashDurationSeconds || 5}"></label>
+          <label>مدة الاحتفاظ بسلة المحذوفات بالأيام<input id="setTrashDays" inputmode="numeric" value="${state.settings.trashRetentionDays || 30}"></label>
+        </div></div>
+        <div class="panel"><h3>تأمين البرنامج</h3><textarea id="setSecurity" rows="7">${state.settings.securityNote || ""}</textarea></div>
+        <div class="panel"><h3>بيانات الأدمن الرئيسي</h3><div class="form-row">
+          <label>الاسم<input id="adminFull" value="${currentUser.fullName}"></label>
+          <label>اسم المستخدم<input id="adminUser" value="${currentUser.username}" pattern="[A-Za-z]+"></label>
+          <label>كلمة مرور جديدة<div class="password-wrap"><input id="adminPass" type="password" minlength="4"><button class="eye-btn" type="button" data-eye="adminPass" title="إظهار كلمة المرور"></button></div></label>
+          <label>تأكيد كلمة المرور<div class="password-wrap"><input id="adminPass2" type="password" minlength="4"><button class="eye-btn" type="button" data-eye="adminPass2" title="إظهار كلمة المرور"></button></div></label>
+        </div><p class="muted">اترك كلمة المرور فارغة لو مش عايز تغيرها.</p></div>
+        <div class="panel"><h3>تصدير واستيراد وموبايل</h3><div class="toolbar">
+          <button id="exportState" type="button">تصدير نسخة بيانات</button>
+          <label class="ghost">استيراد ودمج بدون تكرار<input id="importState" type="file" accept="application/json" hidden></label>
+        </div><div class="form-row" style="margin-top:12px">
+          <label>الرابط القديم لجلب البيانات<input id="oldDataUrl" value="https://plasma-labs-cloud.bashamedo322.chatgpt.site"></label>
+          <button id="importOldLink" type="button" class="ok">استيراد من الرابط القديم</button>
+        </div><p class="muted">الاستيراد يدمج الطلبة والجروبات والمصروفات والمخزون والمستخدمين بدون مسح البيانات الموجودة.</p><p class="muted" id="mobileLink">افتح نفس رابط البرنامج من الموبايل أو أي جهاز مصرح له باستخدام البرنامج.</p></div>
+        <div class="panel"><h3>خلفيات الصفحات المختلفة</h3><div class="form-row">
+          <label>الرئيسية<input data-page-bg="dashboard" type="file" accept="image/*"></label>
+          <label>الدخل<input data-page-bg="income" type="file" accept="image/*"></label>
+          <label>المصروفات<input data-page-bg="expenses" type="file" accept="image/*"></label>
+          <label>المخزون<input data-page-bg="inventory" type="file" accept="image/*"></label>
+          <label>صيانة الأجهزة<input data-page-bg="maintenance" type="file" accept="image/*"></label>
+          <label>البحث<input data-page-bg="search" type="file" accept="image/*"></label>
+          <label>المستخدمين<input data-page-bg="users" type="file" accept="image/*"></label>
+          <label>سلة المحذوفات<input data-page-bg="trash" type="file" accept="image/*"></label>
+          <label>الإعدادات<input data-page-bg="settings" type="file" accept="image/*"></label>
+        </div></div>
+        <div class="panel"><h3>أسماء الصفحات</h3><textarea id="setTitles" rows="8">${[
+            state.settings.loginTitle,state.settings.forgotTitle,state.settings.signupTitle,state.settings.dashboardTitle,state.settings.incomeTitle,state.settings.expensesTitle,state.settings.inventoryTitle,state.settings.maintenanceTitle,state.settings.searchTitle,state.settings.usersTitle,state.settings.settingsTitle
+          ].join("\n")}</textarea></div>
+        <div class="panel"><h3>أسماء لوحة التحكم</h3><textarea id="setNav" rows="10">${["dashboard","income","expenses","inventory","maintenance","search","users","trash","settings"].map(k=>state.settings.nav[k]).join("\n")}</textarea></div>
+        <div class="panel"><h3>خانات الدخل والأقساط</h3><textarea id="setIncome" rows="7">${state.settings.incomeColumns.join("\n")}</textarea></div>
+        <div class="panel"><h3>خانات المصروفات</h3><textarea id="setExpenses" rows="7">${state.settings.expenseFields.join("\n")}</textarea></div>
+        <div class="panel"><h3>بطاقات الرئيسية</h3><textarea id="setCards" rows="8">${state.settings.dashboardCards.join("\n")}</textarea></div>
+        <div class="panel"><h3>ألوان الرسوم</h3><textarea id="setColors" rows="5">${state.settings.chartColors.join("\n")}</textarea></div>
+      </div>`;
+    }
+    function bindSettings() {
+      bindPasswordEyes();
+      $("#mobileLink").textContent = `رابط التشغيل الحالي: ${location.origin || location.href}`;
+      $("#exportState").onclick = exportStateFile;
+      $("#importState").onchange = e => importStateFile(e.target.files[0]);
+      $("#importOldLink").onclick = importFromOldLink;
+      $("#setLogo").onchange = e => readFile(e.target.files[0], data => state.settings.logo = data);
+      $("#setBg").onchange = e => readFile(e.target.files[0], data => state.settings.background = data);
+      $$("[data-page-bg]").forEach(input => input.onchange = e => readFile(e.target.files[0], data => state.settings.pageBackgrounds[input.dataset.pageBg] = data));
+      $("#saveSettings").onclick = () => {
+        state.settings.company = $("#setCompany").value.trim() || "plasma";
+        state.settings.welcome = $("#setWelcome").value.trim() || "مرحبا";
+        state.settings.failLimit = Number(normalizeDigits($("#setFail").value)||5);
+        state.settings.splashDurationSeconds = Math.max(1, Number(normalizeDigits($("#setSplashDuration").value)||5));
+        state.settings.trashRetentionDays = Math.max(1, Number(normalizeDigits($("#setTrashDays").value)||30));
+        const newAdminUser = $("#adminUser").value.trim();
+        const adminPass = normalizeDigits($("#adminPass").value.trim());
+        const adminPass2 = normalizeDigits($("#adminPass2").value.trim());
+        if (newAdminUser && state.users.some(u => u.id !== currentUser.id && u.username === newAdminUser)) return alert("اسم مستخدم الأدمن موجود بالفعل");
+        currentUser.fullName = $("#adminFull").value.trim() || currentUser.fullName;
+        currentUser.username = newAdminUser || currentUser.username;
+        if (adminPass || adminPass2) {
+          if (adminPass.length < 4 || adminPass !== adminPass2) return alert("راجع كلمة مرور الأدمن وتأكيدها");
+          currentUser.password = adminPass;
+        }
+        const savedAdmin = state.users.find(u => u.id === currentUser.id);
+        if (savedAdmin) Object.assign(savedAdmin, currentUser);
+        const titles = lines($("#setTitles").value);
+        [state.settings.loginTitle,state.settings.forgotTitle,state.settings.signupTitle,state.settings.dashboardTitle,state.settings.incomeTitle,state.settings.expensesTitle,state.settings.inventoryTitle,state.settings.maintenanceTitle,state.settings.searchTitle,state.settings.usersTitle,state.settings.settingsTitle] = titles.concat(["تسجيل الدخول","استعادة كلمة المرور","طلب مستخدم جديد","لوحة إحصائية","صفحة الدخل","صفحة المصروفات","المخزون","صيانة الأجهزة","البحث","إدارة المستخدمين","الإعدادات"]).slice(0,11);
+        const navLines = lines($("#setNav").value);
+        ["dashboard","income","expenses","inventory","maintenance","search","users","trash","settings"].forEach((k,i)=> state.settings.nav[k] = navLines[i] || defaults.settings.nav[k]);
+        state.settings.centralSync = true;
+        state.settings.cloudProvider = "local";
+        state.settings.firebaseConfig = state.settings.firebaseConfig || "";
+        state.settings.firebaseDocId = state.settings.firebaseDocId || "main";
+        state.settings.apiUrl = state.settings.apiUrl || "http://127.0.0.1:8799";
+        state.settings.wsUrl = "";
+        state.settings.apiToken = state.settings.apiToken || "plasma-local-token";
+        state.settings.securityNote = $("#setSecurity").value.trim();
+        state.settings.incomeColumns = lines($("#setIncome").value);
+        state.settings.expenseFields = lines($("#setExpenses").value);
+        state.settings.dashboardCards = lines($("#setCards").value);
+        state.settings.chartColors = lines($("#setColors").value);
+        save("تعديل الإعدادات"); renderApp();
+      };
+    }
+    function lines(v) { return v.split("\n").map(x=>x.trim()).filter(Boolean); }
+    function readFile(file, cb) {
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => cb(r.result);
+      r.readAsDataURL(file);
+    }
+    function exportStateFile() {
+      const blob = new Blob([JSON.stringify({ ...state, exportedAt: new Date().toISOString() }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `plasma-backup-${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      save("تصدير نسخة بيانات");
+    }
+    function mergeById(current, incoming) {
+      const map = new Map((current || []).map(x => [x.id, x]));
+      (incoming || []).forEach(item => {
+        if (!item?.id) return;
+        map.set(item.id, { ...(map.get(item.id) || {}), ...item });
+      });
+      return [...map.values()];
+    }
+    function mergeUsers(current, incoming) {
+      const list = [...(current || [])];
+      (incoming || []).forEach(user => {
+        if (!user?.username) return;
+        const normalized = { ...user, permissions: clonePermissions(user.permissions) };
+        const i = list.findIndex(u => u.id === user.id || u.username === user.username);
+        if (i >= 0) list[i] = { ...list[i], ...normalized, id: list[i].id || normalized.id };
+        else list.push(normalized);
+      });
+      return list;
+    }
+    function mergeStudents(current, incoming) {
+      const list = [...(current || [])];
+      (incoming || []).forEach(st => {
+        const i = list.findIndex(x => x.id === st.id || ((x.name || "").trim() === (st.name || "").trim() && (x.phone || "") === (st.phone || "")));
+        if (i >= 0) list[i] = { ...list[i], ...st, payments: { ...(list[i].payments || {}), ...(st.payments || {}) } };
+        else list.push(st);
+      });
+      return list;
+    }
+    function mergeImportedState(incoming) {
+      if (!incoming || typeof incoming !== "object") throw new Error("bad-file");
+      state.users = mergeUsers(state.users, incoming.users);
+      state.signupRequests = mergeById(state.signupRequests, incoming.signupRequests);
+      state.resetRequests = mergeById(state.resetRequests, incoming.resetRequests);
+      const groupMap = new Map(state.groups.map(g => [g.id, g]));
+      (incoming.groups || []).forEach(g => {
+        if (!g?.id) return;
+        const existing = groupMap.get(g.id) || [...groupMap.values()].find(x => (x.name || "").trim() === (g.name || "").trim() && x.start === g.start);
+        if (!existing) groupMap.set(g.id, g);
+        else {
+          const students = mergeStudents(existing.students || [], g.students || []);
+          groupMap.set(existing.id, { ...existing, ...g, id: existing.id, students });
+        }
+      });
+      state.groups = [...groupMap.values()];
+      for (const [year, monthsData] of Object.entries(incoming.expenses || {})) {
+        state.expenses[year] ||= {};
+        for (const [month, row] of Object.entries(monthsData || {})) state.expenses[year][month] = { ...(state.expenses[year][month] || {}), ...(row || {}) };
+      }
+      state.inventory = mergeById(state.inventory || [], incoming.inventory || []);
+      state.maintenanceDevices = mergeById(state.maintenanceDevices || [], incoming.maintenanceDevices || []);
+      state.maintenanceRecords ||= {};
+      for (const [key, records] of Object.entries(incoming.maintenanceRecords || {})) {
+        state.maintenanceRecords[key] ||= {};
+        for (const [deviceId, row] of Object.entries(records || {})) state.maintenanceRecords[key][deviceId] = { ...(state.maintenanceRecords[key][deviceId] || {}), ...(row || {}) };
+      }
+      state.trash = mergeById(state.trash || [], incoming.trash || []);
+      state.notifications = mergeById(state.notifications || [], incoming.notifications || []);
+      state.activity = mergeById(state.activity || [], incoming.activity || []);
+      state.settings = { ...state.settings, ...(incoming.settings || {}), nav: { ...state.settings.nav, ...((incoming.settings || {}).nav || {}) } };
+    }
+    function hasUsefulData(data) {
+      return !!(
+        (data.groups || []).length ||
+        (data.users || []).length > 1 ||
+        Object.keys(data.expenses || {}).length ||
+        (data.inventory || []).length ||
+        (data.maintenanceDevices || []).length ||
+        (data.activity || []).length
+      );
+    }
+    async function importFromOldLink() {
+      const input = $("#oldDataUrl");
+      let base = (input?.value || "").trim().replace(/\/+$/, "");
+      if (!base) return alert("اكتب رابط البرنامج القديم الأول");
+      const currentConnection = {
+        centralSync: state.settings.centralSync,
+        cloudProvider: state.settings.cloudProvider,
+        apiUrl: state.settings.apiUrl,
+        apiToken: state.settings.apiToken,
+        firebaseConfig: state.settings.firebaseConfig,
+        firebaseDocId: state.settings.firebaseDocId,
+        wsUrl: state.settings.wsUrl
+      };
+      $("#importOldLink").disabled = true;
+      $("#importOldLink").textContent = "جاري الاستيراد...";
+      try {
+        const res = await fetch(`${base}/state?from=plasma-migration&t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("bad-response");
+        const oldState = await res.json();
+        if (!hasUsefulData(oldState)) {
+          alert("الرابط القديم لم يرجع بيانات مركزية. لو البيانات كانت محفوظة على نفس المتصفح فقط، افتح الرابط القديم واعمل تصدير نسخة بيانات ثم استورد الملف هنا.");
+          return;
+        }
+        mergeImportedState(oldState);
+        state.settings = { ...state.settings, ...currentConnection };
+        save("استيراد بيانات من الرابط القديم");
+        alert("تم استيراد ودمج بيانات الرابط القديم بدون حذف البيانات الموجودة.");
+        renderApp();
+      } catch {
+        alert("تعذر سحب البيانات من الرابط القديم. استخدم زر تصدير نسخة بيانات من الرابط القديم ثم استورد الملف هنا.");
+      } finally {
+        if ($("#importOldLink")) {
+          $("#importOldLink").disabled = false;
+          $("#importOldLink").textContent = "استيراد من الرابط القديم";
+        }
+      }
+    }
+    function importStateFile(file) {
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          mergeImportedState(JSON.parse(r.result));
+          save("استيراد ودمج نسخة بيانات");
+          alert("تم الاستيراد والدمج بدون تكرار البيانات الموجودة.");
+          renderApp();
+        } catch {
+          alert("ملف الاستيراد غير صالح");
+        }
+      };
+      r.readAsText(file);
+    }
+
+    function reportHtml(title, body, mode = "") {
+      const compact = mode === "compact";
+      return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${title}</title><style>@page{size:A4 portrait;margin:${compact ? "6mm" : "10mm"}}body{font-family:Segoe UI,Tahoma,Arial,sans-serif;padding:${compact ? "4px" : "30px"};color:#17202a}header{position:relative;min-height:${compact ? "64px" : "92px"};border-bottom:2px solid #1285d9;padding-bottom:0}.logo{width:${compact ? "42px" : "64px"};height:${compact ? "42px" : "64px"};object-fit:contain;border-radius:50%}.brand{font-family:Brush Script MT,Segoe Script,cursive;color:#1285d9;font-size:${compact ? "22px" : "32px"}}h1{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);margin:0;text-align:center;font-size:${compact ? "17px" : "24px"};white-space:nowrap}table{width:100%;border-collapse:collapse;margin-top:10px;table-layout:fixed}th,td{border:1px solid #cbd5e1;padding:${compact ? "2px" : "9px"};text-align:right;font-size:${compact ? "8px" : "14px"};line-height:1.15;word-break:break-word;overflow-wrap:anywhere}.group-report th,.group-report td{font-size:8.8px;padding:3px 2px}.group-report .num-col{width:20px;text-align:center;white-space:nowrap}.group-report .name-col{width:27%}footer{position:fixed;bottom:6px;left:14px;right:14px;display:flex;justify-content:space-between;font-size:${compact ? "9px" : "11px"}}</style></head><body><header><div><img class="logo" src="${state.settings.logo}"><div class="brand">${state.settings.company}</div></div><h1>${title}</h1></header>${body}<footer><span>${currentUser.fullName}</span><span>صفحة 1</span><span>${new Date().toLocaleString("ar-EG")}</span></footer><script>print()<\/script></body></html>`;
+    }
+    function printStudent(g, s) {
+      const paid = totalPaid(s), remain = Number(g.total||0)-paid;
+      const rows = state.settings.incomeColumns.map(c=>`<tr><td>${c}</td><td>${money(s.payments[c] || 0)}</td></tr>`).join("");
+      openPrint(reportHtml("كشف حساب طالب", `<p><b>اسم الطالب:</b> ${s.name}</p><p><b>رقم الهاتف:</b> ${s.phone || ""}</p><p><b>اسم الجروب:</b> ${g.name}</p><table><tbody>${rows}<tr><th>إجمالي المدفوع</th><td>${money(paid)}</td></tr><tr><th>المتبقي</th><td>${money(remain)}</td></tr><tr><th>الحالة</th><td>${remain <= 0 ? "مكتمل الدفع" : "غير مكتمل الدفع"}</td></tr></tbody></table>`));
+      save("طباعة كشف حساب طالب");
+    }
+    function printGroup(g) {
+      const rows = g.students.map((s,i)=>`<tr><td class="num-col">${i+1}</td><td>${s.name}</td>${state.settings.incomeColumns.map(c=>`<td>${money(s.payments[c]||0)}</td>`).join("")}<td>${money(totalPaid(s))}</td><td>${money(Number(g.total||0)-totalPaid(s))}</td></tr>`).join("");
+      openPrint(reportHtml(g.name, `<table class="group-report"><colgroup><col class="num-col"><col class="name-col">${state.settings.incomeColumns.map(()=>`<col>`).join("")}<col><col></colgroup><thead><tr><th class="num-col">م</th><th>اسم الطالب</th>${state.settings.incomeColumns.map(c=>`<th>${c}</th>`).join("")}<th>إجمالي المدفوع</th><th>المتبقي</th></tr></thead><tbody>${rows}</tbody></table>`, "compact"));
+      save("طباعة تقرير جروب");
+    }
+    function printAttendance(g) {
+      const emptyCols = Array.from({ length: 6 }, (_, i) => `<th>حضور ${i + 1}</th>`).join("");
+      const rows = g.students.map((s, i) => `<tr><td class="num-col">${i + 1}</td><td>${s.name}</td>${Array.from({ length: 6 }, () => `<td>&nbsp;</td>`).join("")}</tr>`).join("");
+      const period = `<p style="text-align:center"><b>${g.name}</b> - الفترة من ${formatDateOnly(g.start)} إلى ${formatDateOnly(g.end)}</p>`;
+      openPrint(reportHtml("كشف التحضير", `${period}<table class="group-report"><colgroup><col class="num-col"><col class="name-col">${Array.from({ length: 6 }, () => `<col>`).join("")}</colgroup><thead><tr><th class="num-col">م</th><th>اسم الطالب</th>${emptyCols}</tr></thead><tbody>${rows}</tbody></table>`, "compact"));
+      save("طباعة كشف التحضير");
+    }
+    function printMaintenanceReport(year, month) {
+      const devices = visibleMaintenanceDevices(year, month);
+      const rows = devices.map((d, i) => { const r = maintenanceRecord(d.id, year, month); return `<tr><td class="num-col">${i + 1}</td><td>${d.name}</td><td>${Number(r.under || 0)}</td><td>${Number(r.done || 0)}</td><td>${Number(r.under || 0) + Number(r.done || 0)}</td><td>${r.notes || ""}</td></tr>`; }).join("");
+      openPrint(reportHtml(`كشف صيانة الأجهزة عن شهر ${months[month]} ${year}`, `<table><thead><tr><th class="num-col">م</th><th>اسم الجهاز</th><th>تحت الصيانة</th><th>تمت صيانته</th><th>إجمالي العدد</th><th>ملاحظات</th></tr></thead><tbody>${rows}</tbody></table>`));
+      save("طباعة كشف صيانة الأجهزة");
+    }
+    function formatDateOnly(value) {
+      if (!value) return "";
+      return new Date(value).toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" });
+    }
+    function openPrint(html) { const w = window.open("", "_blank"); w.document.write(html); w.document.close(); }
+    function bindPasswordEyes() {
+      $$("[data-eye]").forEach(b => b.onclick = () => { const i = $("#" + b.dataset.eye); i.type = i.type === "password" ? "text" : "password"; });
+      $$(".password-wrap input").forEach(i => {
+        const syncEye = () => i.closest(".password-wrap").classList.toggle("has-value", i.value.length > 0);
+        i.addEventListener("input", syncEye);
+        syncEye();
+      });
+    }
+    function nextInstallmentName() {
+      const words = ["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر","الثالث عشر","الرابع عشر","الخامس عشر"];
+      const count = state.settings.incomeColumns.filter(c => c.includes("القسط")).length;
+      return `القسط ${words[count] || String(count + 1)}`;
+    }
+
+    function bindView() {
+      if (view === "dashboard") setTimeout(drawCharts, 0);
+      if (view === "income") bindIncome();
+      if (view === "expenses") bindExpenses();
+      if (view === "inventory") bindInventory();
+      if (view === "maintenance") bindMaintenance();
+      if (view === "search") bindSearch();
+      if (view === "users") { bindUsers("current"); setTimeout(()=>renderActivity("today"), 0); }
+      if (view === "trash") bindTrash();
+      if (view === "settings") bindSettings();
+    }
+    refreshDeviceInfo().then(() => { if (currentUser) renderApp(); });
+    authScreen();
+  </script>
+</body>
+</html>
