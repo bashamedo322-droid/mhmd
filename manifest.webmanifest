@@ -1,17 +1,36 @@
 {
-  "name": "Plasma",
+  "id": "/",
+  "name": "Plasma - Nex Infotech",
   "short_name": "Plasma",
-  "description": "???? Plasma ?????? ????? ????????",
-  "start_url": "./",
-  "scope": "./",
+  "description": "تطبيق شركة Plasma لإدارة الدخل والمصروفات والمخزون والصيانة",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
   "dir": "rtl",
   "lang": "ar",
   "background_color": "#f4fbff",
   "theme_color": "#1285d9",
+  "categories": ["business", "productivity", "medical"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "الدخل",
+      "short_name": "الدخل",
+      "url": "/?view=income",
+      "icons": [{ "src": "plasma-logo.jpeg", "sizes": "512x512", "type": "image/jpeg" }]
+    },
+    {
+      "name": "المخزون",
+      "short_name": "المخزون",
+      "url": "/?view=inventory",
+      "icons": [{ "src": "plasma-logo.jpeg", "sizes": "512x512", "type": "image/jpeg" }]
+    }
+  ],
   "icons": [
     {
-      "src": "https://plasma-labs-cloud.bashamedo322.chatgpt.site/plasma-logo.jpeg",
+      "src": "plasma-logo.jpeg",
       "sizes": "512x512",
       "type": "image/jpeg",
       "purpose": "any maskable"

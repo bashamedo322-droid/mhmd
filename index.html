@@ -6,9 +6,13 @@
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   <title>plasma</title>
   <meta name="theme-color" content="#1285d9">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Plasma">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="manifest.webmanifest">
-  <base href="./">
-  <link rel="icon" href="https://plasma-labs-cloud.bashamedo322.chatgpt.site/plasma-logo.jpeg">
+  <link rel="icon" href="plasma-logo.jpeg">
+  <link rel="apple-touch-icon" href="plasma-logo.jpeg">
   <style>
     :root {
       --brand: #1285d9;
@@ -33,7 +37,7 @@
       min-height: 100vh;
       background:
         var(--page-wash, linear-gradient(90deg, rgba(244,251,255,.92), rgba(244,251,255,.78))),
-        var(--app-bg, url("https://plasma-labs-cloud.bashamedo322.chatgpt.site/lab-background.png")) center/cover fixed;
+        var(--app-bg, url("lab-background.png")) center/cover fixed;
     }
     button, input, select, textarea { font: inherit; }
     button {
@@ -210,9 +214,41 @@
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .tabs button { background: #e8f3fb; color: var(--ink); }
     .tabs button.active { background: var(--brand); color: white; }
-    .notice-list { position: absolute; top: 62px; left: 16px; width: min(390px, calc(100vw - 32px)); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px; z-index: 40; }
-    .notice-list div { padding: 10px; border-bottom: 1px solid var(--line); }
-    .notice-list div:last-child { border-bottom: 0; }
+    .notice-list {
+      position: absolute;
+      top: 62px;
+      left: 16px;
+      width: min(430px, calc(100vw - 32px));
+      max-height: min(560px, calc(100vh - 90px));
+      overflow: auto;
+      background: rgba(255,255,255,.97);
+      border: 1px solid rgba(185,227,246,.95);
+      border-radius: 10px;
+      box-shadow: 0 22px 60px rgba(15,23,42,.18);
+      padding: 12px;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+    }
+    .notice-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 4px 12px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+    .notice-head h3 { margin: 0; font-size: 17px; }
+    .notice-head small { color: var(--muted); font-weight: 800; }
+    .notice-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 10px;
+      padding: 11px 8px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: #fff;
+      margin-bottom: 8px;
+    }
+    .notice-item.unread { background: linear-gradient(90deg, rgba(232,243,251,.98), rgba(255,255,255,.98)); border-color: #b9e3f6; }
+    .notice-item.unread::before { content: ""; position: absolute; top: 14px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--brand2); box-shadow: 0 0 0 4px rgba(18,196,199,.13); }
+    .notice-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; background: #e8f3fb; color: var(--brand); font-weight: 900; }
+    .notice-title { display: block; padding-inline-end: 14px; line-height: 1.45; }
+    .notice-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; color: var(--muted); font-size: 12px; }
+    .notice-meta span { background: #f8fafc; border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; }
     .empty { padding: 28px; text-align: center; color: var(--muted); }
     .chart { width: 100%; height: 260px; }
     .result-card { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
@@ -295,22 +331,26 @@
       settings: {
         company: "plasma",
         welcome: "مرحبا",
-        logo: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/plasma-logo.jpeg",
-        background: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/lab-background.png",
+        logo: "plasma-logo.jpeg",
+        background: "lab-background.png",
         pageBackgrounds: {
-          dashboard: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/lab-background.png",
-          income: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/bg-income.png",
-          expenses: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/bg-expenses.png",
-          inventory: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/bg-admin.png",
-          maintenance: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/bg-admin.png",
-          search: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/bg-search.png",
-          users: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/bg-admin.png",
-          trash: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/bg-admin.png",
-          settings: "https://plasma-labs-cloud.bashamedo322.chatgpt.site/bg-admin.png"
+          dashboard: "lab-background.png",
+          income: "bg-income.png",
+          expenses: "bg-expenses.png",
+          inventory: "bg-admin.png",
+          maintenance: "bg-admin.png",
+          search: "bg-search.png",
+          users: "bg-admin.png",
+          trash: "bg-admin.png",
+          settings: "bg-admin.png"
         },
         centralSync: true,
-        cloudProvider: "local",
-        apiUrl: "https://plasma-labs-cloud.bashamedo322.chatgpt.site",
+        cloudProvider: "api",
+        apiUrl: "https://myeisskkdszbjmqxfppe.supabase.co/functions/v1/plasma-state",
+        supabaseUrl: "https://myeisskkdszbjmqxfppe.supabase.co",
+        supabaseKey: "sb_publishable_VFk59yCa9W-lC6JlhBZ_Ow_CJushbzx",
+        supabaseTable: "plasma_state",
+        supabaseStateId: "main",
         wsUrl: "",
         apiToken: "plasma-local-token",
         firebaseConfig: "",
@@ -374,6 +414,7 @@
     let view = "dashboard";
     let sidebarOpen = true;
     let incomeGroupFilter = "active";
+    let selectedIncomeGroupId = null;
     let focusTarget = null;
     let centralAvailable = false;
     let expenseMonth = new Date().getMonth();
@@ -458,12 +499,48 @@
       };
     }
 
+    function ensureAdminUser(target) {
+      target.users ||= [];
+      const baseAdmin = structuredClone(defaults.users[0]);
+      let admin = target.users.find(u => u.id === "admin" || u.username === "admin");
+      if (!admin) {
+        target.users.unshift(baseAdmin);
+        return;
+      }
+      admin.id = "admin";
+      admin.username = "admin";
+      admin.fullName = admin.fullName || baseAdmin.fullName;
+      admin.password = "123456789";
+      admin.role = baseAdmin.role;
+      admin.suspended = false;
+      admin.tempPassword = "";
+      admin.mustChangePassword = false;
+      admin.failed = 0;
+      admin.permissions = clonePermissions({ ...baseAdmin.permissions, ...(admin.permissions || {}), fullAccess: true });
+    }
+
     function load() {
       const saved = localStorage.getItem(storeKey);
-      if (!saved) return structuredClone(defaults);
+      if (!saved) {
+        const fresh = structuredClone(defaults);
+        ensureAdminUser(fresh);
+        return fresh;
+      }
       const parsed = JSON.parse(saved);
       parsed.settings = normalizeSettings(parsed.settings);
-      if (!parsed.settings.apiUrl) {
+      if (location.hostname.includes("vercel.app")) {
+        parsed.settings.centralSync = true;
+        parsed.settings.cloudProvider = "api";
+        parsed.settings.apiUrl = defaults.settings.apiUrl;
+        parsed.settings.apiToken = defaults.settings.apiToken;
+        parsed.settings.supabaseUrl ||= defaults.settings.supabaseUrl;
+        parsed.settings.supabaseKey ||= defaults.settings.supabaseKey;
+        parsed.settings.supabaseTable ||= defaults.settings.supabaseTable;
+        parsed.settings.supabaseStateId ||= defaults.settings.supabaseStateId;
+      } else if (location.hostname.includes("chatgpt.site") || location.hostname.includes("github.io")) {
+        parsed.settings.centralSync = false;
+        parsed.settings.apiUrl = "";
+      } else if (!parsed.settings.apiUrl) {
         parsed.settings.centralSync = true;
         parsed.settings.apiUrl = "http://127.0.0.1:8799";
         parsed.settings.apiToken = "plasma-local-token";
@@ -476,6 +553,7 @@
       parsed.maintenanceDevices ||= [];
       parsed.maintenanceRecords ||= {};
       parsed.users = (parsed.users || []).map(u => ({ ...u, permissions: clonePermissions(u.permissions) }));
+      ensureAdminUser(parsed);
       cleanupTrash(parsed);
       return parsed;
     }
@@ -485,7 +563,7 @@
       merged.pageBackgrounds = { ...defaults.settings.pageBackgrounds, ...((settings || {}).pageBackgrounds || {}) };
       merged.dashboardCards = defaults.settings.dashboardCards.map((label, i) => (settings.dashboardCards || [])[i] || label);
       for (const [k, v] of Object.entries(defaults.settings.pageBackgrounds)) {
-        if (!merged.pageBackgrounds[k] || merged.pageBackgrounds[k] === "https://plasma-labs-cloud.bashamedo322.chatgpt.site/lab-background.png") merged.pageBackgrounds[k] = v;
+        if (!merged.pageBackgrounds[k] || merged.pageBackgrounds[k] === "lab-background.png") merged.pageBackgrounds[k] = v;
       }
       return merged;
     }
@@ -508,12 +586,31 @@
     function applyTheme() {
       document.documentElement.style.setProperty("--brand", state.settings.chartColors[0] || "#1285d9");
       document.documentElement.style.setProperty("--brand2", state.settings.chartColors[1] || "#12c4c7");
-      const pageBg = state.settings.pageBackgrounds?.[view] || state.settings.background || "https://plasma-labs-cloud.bashamedo322.chatgpt.site/lab-background.png";
+      const pageBg = state.settings.pageBackgrounds?.[view] || state.settings.background || "lab-background.png";
       document.documentElement.style.setProperty("--app-bg", `url("${pageBg}")`);
       document.documentElement.style.setProperty("--page-wash", state.settings.pageWashes[view] || defaults.settings.pageWashes.dashboard);
     }
     function useFirebaseCloud() {
       return state.settings.centralSync && state.settings.cloudProvider === "firebase" && !!state.settings.firebaseConfig.trim();
+    }
+    function useSupabaseCloud() {
+      return state.settings.centralSync && state.settings.cloudProvider === "supabase" && !!state.settings.supabaseUrl && !!state.settings.supabaseKey;
+    }
+    function useEdgeApiCloud() {
+      return state.settings.centralSync && state.settings.cloudProvider === "api" && String(state.settings.apiUrl || "").includes("/functions/v1/plasma-state");
+    }
+    function supabaseBase() {
+      return `${String(state.settings.supabaseUrl || "").replace(/\/$/, "")}/rest/v1/${state.settings.supabaseTable || "plasma_state"}`;
+    }
+    function supabaseId() {
+      return encodeURIComponent(state.settings.supabaseStateId || "main");
+    }
+    function supabaseHeaders(extra = {}) {
+      return {
+        apikey: state.settings.supabaseKey,
+        authorization: `Bearer ${state.settings.supabaseKey}`,
+        ...extra
+      };
     }
     function firebaseConfigObject() {
       try { return JSON.parse(state.settings.firebaseConfig || "{}"); } catch { return null; }
@@ -539,6 +636,7 @@
       applyingRemoteState = true;
       state = { ...defaults, ...remote, settings: normalizeSettings(remote.settings) };
       state.users = (state.users || []).map(u => ({ ...u, permissions: clonePermissions(u.permissions) }));
+      ensureAdminUser(state);
       state.trash ||= [];
       cleanupTrash(state);
       localStorage.setItem(storeKey, JSON.stringify(state));
@@ -612,7 +710,97 @@
         return false;
       }
     }
+    async function pullSupabaseCloud() {
+      if (state.pendingSync) return pushSupabaseCloud("مزامنة العمليات المعلقة");
+      try {
+        const wasAvailable = centralAvailable;
+        const res = await fetchWithTimeout(`${supabaseBase()}?id=eq.${supabaseId()}&select=data,revision,updated_at`, {
+          headers: supabaseHeaders()
+        }, 7000);
+        if (!res.ok) { centralAvailable = false; return false; }
+        const rows = await res.json();
+        const row = rows && rows[0];
+        centralAvailable = true;
+        if (!row) {
+          await pushSupabaseCloud("تهيئة قاعدة بيانات السحابة");
+        } else if (row.data && Object.keys(row.data).length === 0) {
+          await pushSupabaseCloud("تهيئة بيانات Plasma");
+        } else if (row.data && Number(row.revision || row.data.revision || 0) > Number(state.revision || 0)) {
+          applyRemoteState({ ...row.data, revision: Number(row.revision || row.data.revision || 1) });
+          renderApp();
+        }
+        if (!wasAvailable && currentUser) renderApp();
+        return true;
+      } catch {
+        centralAvailable = false;
+        return false;
+      }
+    }
+    async function pushSupabaseCloud(action) {
+      try {
+        const latestRes = await fetchWithTimeout(`${supabaseBase()}?id=eq.${supabaseId()}&select=data,revision`, {
+          headers: supabaseHeaders()
+        }, 7000);
+        if (latestRes.ok) {
+          const latestRows = await latestRes.json();
+          const latest = latestRows && latestRows[0];
+          if (latest?.data && Number(latest.revision || latest.data.revision || 0) > Number(state.revision || 0)) {
+            const localPending = structuredClone(state);
+            applyRemoteState({ ...latest.data, revision: Number(latest.revision || latest.data.revision || 1) });
+            mergeOperationalState(localPending);
+            state.revision = Number(latest.revision || state.revision || 1) + 1;
+          }
+        }
+        const payload = { ...state, lastAction: action || "", updatedAt: new Date().toISOString() };
+        const res = await fetchWithTimeout(`${supabaseBase()}?id=eq.${supabaseId()}`, {
+          method: "PATCH",
+          headers: supabaseHeaders({ "content-type": "application/json", prefer: "return=minimal" }),
+          body: JSON.stringify({ data: payload, revision: Number(state.revision || 1), updated_at: new Date().toISOString() })
+        }, 9000);
+        if (!res.ok) throw new Error("supabase-patch-failed");
+        centralAvailable = true;
+        state.pendingSync = false;
+        state.pendingActions = [];
+        state.lastSyncAt = new Date().toISOString();
+        localStorage.setItem(storeKey, JSON.stringify(state));
+        return true;
+      } catch {
+        centralAvailable = false;
+        state.pendingSync = true;
+        localStorage.setItem(storeKey, JSON.stringify(state));
+        if (currentUser) renderApp();
+        return false;
+      }
+    }
+    function mergeOperationalState(incoming) {
+      state.signupRequests = mergeById(state.signupRequests, incoming.signupRequests);
+      state.resetRequests = mergeById(state.resetRequests, incoming.resetRequests);
+      const groupMap = new Map((state.groups || []).map(g => [g.id, g]));
+      (incoming.groups || []).forEach(g => {
+        if (!g?.id) return;
+        const existing = groupMap.get(g.id) || [...groupMap.values()].find(x => (x.name || "").trim() === (g.name || "").trim() && x.start === g.start);
+        if (!existing) groupMap.set(g.id, g);
+        else groupMap.set(existing.id, { ...existing, students: mergeStudents(existing.students || [], g.students || []) });
+      });
+      state.groups = [...groupMap.values()];
+      for (const [year, monthsData] of Object.entries(incoming.expenses || {})) {
+        state.expenses[year] ||= {};
+        for (const [month, row] of Object.entries(monthsData || {})) state.expenses[year][month] = { ...(state.expenses[year][month] || {}), ...(row || {}) };
+      }
+      state.inventory = mergeById(state.inventory || [], incoming.inventory || []);
+      state.maintenanceDevices = mergeById(state.maintenanceDevices || [], incoming.maintenanceDevices || []);
+      state.maintenanceRecords ||= {};
+      for (const [key, records] of Object.entries(incoming.maintenanceRecords || {})) {
+        state.maintenanceRecords[key] ||= {};
+        for (const [deviceId, row] of Object.entries(records || {})) state.maintenanceRecords[key][deviceId] = { ...(state.maintenanceRecords[key][deviceId] || {}), ...(row || {}) };
+      }
+      state.trash = mergeById(state.trash || [], incoming.trash || []);
+      state.notifications = mergeById(state.notifications || [], incoming.notifications || []);
+      state.activity = mergeById(state.activity || [], incoming.activity || []);
+      ensureAdminUser(state);
+    }
     async function pullCentral() {
+      if (useSupabaseCloud()) return pullSupabaseCloud();
       if (useFirebaseCloud()) return pullFirebaseCloud();
       if (!state.settings.centralSync || !state.settings.apiUrl) return false;
       if (state.pendingSync) return pushCentral("مزامنة العمليات المعلقة");
@@ -633,7 +821,7 @@
         return false;
       }
     }
-    setTimeout(() => pullCentral(), 0);
+    setTimeout(() => { if (currentUser) pullCentral(); }, 0);
     function centralHeaders(extra = {}) {
       const headers = { "x-plasma-client": currentUser?.username || "guest", ...extra };
       if (state.settings.apiToken) headers["x-plasma-token"] = state.settings.apiToken;
@@ -646,6 +834,8 @@
     }
     let centralEvents = null;
     function setupCentralEvents() {
+      if (useSupabaseCloud()) return;
+      if (useEdgeApiCloud()) return;
       if (useFirebaseCloud()) return setupFirebaseEvents();
       if (centralEvents) { centralEvents.close(); centralEvents = null; }
       if (!state.settings.centralSync || !state.settings.apiUrl || !("EventSource" in window)) return;
@@ -655,6 +845,7 @@
     }
     async function pushCentral(action) {
       if (applyingRemoteState) return false;
+      if (useSupabaseCloud()) return pushSupabaseCloud(action);
       if (useFirebaseCloud()) return pushFirebaseCloud(action);
       if (!state.settings.centralSync || !state.settings.apiUrl) return false;
       try {
@@ -728,8 +919,8 @@
     window.addEventListener("online", () => { if (currentUser) renderApp(); });
     window.addEventListener("offline", () => { if (currentUser) renderApp(); });
     setInterval(flushPendingSync, 10000);
-    setInterval(() => { if (currentUser && state.settings.centralSync && navigator.onLine !== false) pullCentral(); }, 3500);
-    function logoHtml(cls = "") { return `<img class="logo-img ${cls}" src="${state.settings.logo || "https://plasma-labs-cloud.bashamedo322.chatgpt.site/plasma-logo.jpeg"}" alt="plasma">`; }
+    setInterval(() => { if (currentUser && state.settings.centralSync && navigator.onLine !== false) pullCentral(); }, 1500);
+    function logoHtml(cls = "") { return `<img class="logo-img ${cls}" src="${state.settings.logo || "plasma-logo.jpeg"}" alt="plasma">`; }
     function can(area, op = "view") {
       if (!currentUser) return false;
       if (currentUser.role === "مدير") return true;
@@ -811,8 +1002,11 @@
       deferredInstallPrompt = e;
       if (currentUser) renderApp();
     });
+    function isStandaloneApp() {
+      return window.matchMedia?.("(display-mode: standalone)")?.matches || navigator.standalone === true;
+    }
     async function installApp() {
-      if (!deferredInstallPrompt) return alert("لو زر التثبيت مش متاح من المتصفح، افتح قائمة المتصفح واختر Add to Home screen أو Install app.");
+      if (!deferredInstallPrompt) return alert("لتثبيت التطبيق: على Android أو الكمبيوتر افتح قائمة المتصفح واختر Install app. على iPhone افتح Safari ثم Share ثم Add to Home Screen.");
       deferredInstallPrompt.prompt();
       await deferredInstallPrompt.userChoice.catch(() => {});
       deferredInstallPrompt = null;
@@ -850,9 +1044,10 @@
       bindPasswordEyes();
       if (mode === "login") $("#loginForm").onsubmit = async e => {
         e.preventDefault();
-        pullCentral();
+        await pullCentral();
         const username = $("#loginUser").value.trim();
         const password = normalizeDigits($("#loginPass").value.trim());
+        ensureAdminUser(state);
         const u = state.users.find(x => x.username === username);
         if (!u) return authScreen("login", "بيانات الدخول غير صحيحة");
         if (u.suspended) return authScreen("login", "الحساب موقوف وينتظر تنشيط المدير");
@@ -927,7 +1122,7 @@
       const connectionOk = navigator.onLine !== false && (!state.settings.centralSync || centralAvailable);
       $("#root").innerHTML = `<section class="app">
         <header class="topbar">
-          <div class="left-actions"><button class="icon bell ${unread ? "has-unread" : ""}" id="bell" data-count="${unread}" title="الإشعارات"><span></span></button>${deferredInstallPrompt ? `<button class="ghost" id="installApp" type="button">تثبيت</button>` : ""}<span class="pill"><i class="status-dot ${connectionOk ? "" : "off"}"></i>${connectionText()}</span></div>
+          <div class="left-actions"><button class="icon bell ${unread ? "has-unread" : ""}" id="bell" data-count="${unread}" title="الإشعارات"><span></span></button>${!isStandaloneApp() ? `<button class="ghost" id="installApp" type="button">تثبيت التطبيق</button>` : ""}<span class="pill"><i class="status-dot ${connectionOk ? "" : "off"}"></i>${connectionText()}</span></div>
           <h2>${state.settings.company || "plasma"}</h2>
           <button class="icon hamburger" id="toggleSide" title="لوحة التحكم"><span></span></button>
         </header>
@@ -964,7 +1159,23 @@
       const box = document.createElement("div");
       box.className = "notice-list";
       const visible = visibleNotifications();
-      box.innerHTML = visible.length ? visible.slice(0, 12).map(n => `<div><strong>${n.text}</strong><br><small class="muted">${new Date(n.at).toLocaleString("ar-EG")}${n.device ? ` - ${n.device}` : ""}</small></div>`).join("") : `<div class="empty">لا توجد إشعارات</div>`;
+      const unread = visible.filter(n => !n.seen).length;
+      const noticeIcon = n => {
+        const area = n.area || notificationArea(n.text || "");
+        return ({ users: "U", income: "+", inventory: "M", maintenance: "S", expenses: "-", search: "B" })[area] || "!";
+      };
+      box.innerHTML = `<div class="notice-head"><h3>الإشعارات</h3><small>${unread ? `${unread} جديد` : "كلها مقروءة"}</small></div>` + (visible.length ? visible.slice(0, 14).map(n => `
+        <article class="notice-item ${n.seen ? "" : "unread"}">
+          <span class="notice-icon">${noticeIcon(n)}</span>
+          <div>
+            <strong class="notice-title">${n.text}</strong>
+            <div class="notice-meta">
+              <span>${new Date(n.at).toLocaleString("ar-EG", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
+              ${n.device ? `<span>${n.device}</span>` : ""}
+              ${n.user ? `<span>${n.user}</span>` : ""}
+            </div>
+          </div>
+        </article>`).join("") : `<div class="empty">لا توجد إشعارات</div>`);
       document.body.appendChild(box);
       visible.forEach(n => n.seen = true); save();
       setTimeout(() => document.addEventListener("click", () => box.remove(), { once: true }), 20);
@@ -1094,6 +1305,10 @@
     }
 
     function incomeView() {
+      if (selectedIncomeGroupId) {
+        const remembered = state.groups.find(g => g.id === selectedIncomeGroupId);
+        if (remembered) incomeGroupFilter = groupStatus(remembered).key;
+      }
       const groups = filteredGroups();
       const tools = [
         can("income","add") ? `<button id="addGroup">إضافة جروب</button>` : "",
@@ -1110,15 +1325,30 @@
           <button class="${incomeGroupFilter === "ended" ? "active" : ""}" data-group-filter="ended">الجروبات المنتهية</button>
         </div>
         <div class="panel"><div class="form-row">
-          <label>الجروب<select id="groupSelect">${groups.map(g=>`<option value="${g.id}">${g.name} - ${groupStatus(g).text}</option>`).join("")}</select></label>
+          <label>الجروب<select id="groupSelect">${groups.map(g=>`<option value="${g.id}" ${g.id === selectedIncomeGroupId ? "selected" : ""}>${g.name} - ${groupStatus(g).text}</option>`).join("")}</select></label>
           <label>الكلية<input id="gCollege"></label><label>البداية<input id="gStart" type="date"></label><label>النهاية<input id="gEnd" type="date"></label><label>إجمالي المبلغ<input id="gTotal" inputmode="numeric"></label><label>عدد أيام المد<input id="extendDays" inputmode="numeric" value="7"></label><button id="saveGroup">حفظ</button><button id="extendGroup" class="warn">مد الجروب</button>
         </div></div>
         <div class="panel" style="margin-top:14px"><div class="toolbar no-print">${can("income","add") ? `<input id="studentName" placeholder="اسم الطالب"><input id="studentPhone" placeholder="رقم الهاتف"><button id="addStudent">إضافة طالب</button>` : ""}</div><div class="table-wrap" id="incomeTable"></div></div>`;
     }
     function filteredGroups() { return state.groups.filter(g => groupStatus(g).key === incomeGroupFilter); }
-    function selectedGroup() { return state.groups.find(g => g.id === ($("#groupSelect") || {}).value) || filteredGroups()[0]; }
+    function setSelectedIncomeGroup(id) {
+      const g = state.groups.find(x => x.id === id);
+      if (!g) return null;
+      selectedIncomeGroupId = g.id;
+      incomeGroupFilter = groupStatus(g).key;
+      return g;
+    }
+    function selectedGroup() {
+      const groups = filteredGroups();
+      const remembered = selectedIncomeGroupId ? groups.find(g => g.id === selectedIncomeGroupId) : null;
+      const selectValue = ($("#groupSelect") || {}).value;
+      const selected = selectValue ? groups.find(g => g.id === selectValue) : null;
+      return remembered || selected || groups[0] || null;
+    }
     function renderIncomeTable(g) {
       if (!g) return $("#incomeTable").innerHTML = `<div class="empty">لا توجد جروبات</div>`;
+      setSelectedIncomeGroup(g.id);
+      if ($("#groupSelect")) $("#groupSelect").value = g.id;
       $("#gCollege").value = g.college || ""; $("#gStart").value = g.start; $("#gEnd").value = g.end; $("#gTotal").value = g.total;
       $("#incomeTable").innerHTML = `<table><thead><tr><th>م</th><th>اسم الطالب</th><th>رقم الهاتف</th>${state.settings.incomeColumns.map(c=>`<th>${c}</th>`).join("")}<th>إجمالي المدفوع</th><th>المتبقي</th>${can("income","print") ? `<th class="no-print">كشف</th>` : ""}${can("income","delete") ? `<th class="no-print">حذف</th>` : ""}</tr></thead><tbody>${g.students.map((s,i)=>`<tr data-st="${s.id}"><td>${i+1}</td><td>${can("income","edit") ? `<input class="student-name-input" data-field="name" value="${s.name}">` : s.name}</td><td>${can("income","edit") ? `<input class="student-phone-input" data-field="phone" value="${s.phone || ""}">` : (s.phone || "")}</td>${state.settings.incomeColumns.map(c=>`<td>${can("income","edit") ? `<input class="money-input" data-pay="${c}" inputmode="numeric" maxlength="5" value="${s.payments[c] || 0}">` : money(s.payments[c] || 0)}</td>`).join("")}<td>${money(totalPaid(s))}</td><td>${money(Number(g.total||0)-totalPaid(s))}</td>${can("income","print") ? `<td class="no-print"><button class="ghost" data-print-st="${s.id}">طباعة</button></td>` : ""}${can("income","delete") ? `<td class="no-print"><button class="danger" data-del-st="${s.id}">حذف</button></td>` : ""}</tr>`).join("")}</tbody></table>`;
       bindZeroClear($("#incomeTable"));
@@ -1126,18 +1356,19 @@
     }
     function bindIncome() {
       const target = focusTarget?.view === "income" ? focusTarget : null;
-      if (target?.groupId && $("#groupSelect")) $("#groupSelect").value = target.groupId;
+      if (target?.groupId) setSelectedIncomeGroup(target.groupId);
+      if (selectedIncomeGroupId && $("#groupSelect")) $("#groupSelect").value = selectedIncomeGroupId;
       const g = selectedGroup(); renderIncomeTable(g);
       if (target?.studentId) markFocused(`[data-st="${target.studentId}"]`);
       else if (target?.groupId) markFocused("#groupSelect");
       if (target) focusTarget = null;
-      $$("[data-group-filter]").forEach(b => b.onclick = () => { incomeGroupFilter = b.dataset.groupFilter; renderApp(); });
-      if ($("#groupSelect")) $("#groupSelect").onchange = () => renderIncomeTable(selectedGroup());
-      if ($("#addGroup")) $("#addGroup").onclick = () => { if (!can("income","add")) return; const name = prompt("اسم الجروب"); if (!name) return; state.groups.push({ id: uid(), name, college: "", start: todayISO(), end: todayISO(), total: 0, students: [] }); save("إضافة جروب"); renderApp(); };
+      $$("[data-group-filter]").forEach(b => b.onclick = () => { incomeGroupFilter = b.dataset.groupFilter; selectedIncomeGroupId = (filteredGroups()[0] || {}).id || null; renderApp(); });
+      if ($("#groupSelect")) $("#groupSelect").onchange = () => renderIncomeTable(setSelectedIncomeGroup($("#groupSelect").value));
+      if ($("#addGroup")) $("#addGroup").onclick = () => { if (!can("income","add")) return; const name = prompt("اسم الجروب"); if (!name) return; const group = { id: uid(), name, college: "", start: todayISO(), end: todayISO(), total: 0, students: [] }; state.groups.push(group); setSelectedIncomeGroup(group.id); save("إضافة جروب"); renderApp(); };
       if ($("#renameGroup")) $("#renameGroup").onclick = () => { if (!can("income","edit")) return; const g = selectedGroup(); if (!g) return alert("لا يوجد جروب في هذا التصنيف"); const name = prompt("اسم الجروب", g.name); if (!name) return; g.name = name; save("تعديل اسم جروب"); renderApp(); };
       if ($("#deleteGroup")) $("#deleteGroup").onclick = openDeleteGroupDialog;
-      $("#saveGroup").onclick = () => { if (!can("income","edit")) return alert("ليس لديك صلاحية تعديل"); const g = selectedGroup(); if (!g) return alert("لا يوجد جروب في هذا التصنيف"); Object.assign(g, { college: $("#gCollege").value, start: $("#gStart").value, end: $("#gEnd").value, total: Number(normalizeDigits($("#gTotal").value)||0) }); save("تعديل بيانات جروب"); renderApp(); };
-      $("#extendGroup").onclick = () => { if (!can("income","edit")) return alert("ليس لديك صلاحية تعديل"); const g = selectedGroup(); if (!g) return alert("لا يوجد جروب في هذا التصنيف"); const days = Math.max(1, Number(normalizeDigits($("#extendDays").value) || 1)); const d = new Date(g.end); d.setDate(d.getDate()+days); g.end = d.toISOString().slice(0,10); save(`مد ميعاد جروب ${days} يوم`); renderApp(); };
+      $("#saveGroup").onclick = () => { if (!can("income","edit")) return alert("ليس لديك صلاحية تعديل"); const g = selectedGroup(); if (!g) return alert("لا يوجد جروب في هذا التصنيف"); Object.assign(g, { college: $("#gCollege").value, start: $("#gStart").value, end: $("#gEnd").value, total: Number(normalizeDigits($("#gTotal").value)||0) }); setSelectedIncomeGroup(g.id); save("تعديل بيانات جروب"); renderApp(); };
+      $("#extendGroup").onclick = () => { if (!can("income","edit")) return alert("ليس لديك صلاحية تعديل"); const g = selectedGroup(); if (!g) return alert("لا يوجد جروب في هذا التصنيف"); const days = Math.max(1, Number(normalizeDigits($("#extendDays").value) || 1)); const d = new Date(g.end); d.setDate(d.getDate()+days); g.end = d.toISOString().slice(0,10); setSelectedIncomeGroup(g.id); save(`مد ميعاد جروب ${days} يوم`); renderApp(); };
       if ($("#addInstallment")) $("#addInstallment").onclick = () => { if (!can("income","add")) return; state.settings.incomeColumns.push(nextInstallmentName()); save("إضافة خانة قسط"); renderApp(); };
       if ($("#addStudent")) $("#addStudent").onclick = () => { if (!can("income","add")) return; const g = selectedGroup(); if (!g) return alert("لا يوجد جروب في هذا التصنيف"); g.students.push({ id: uid(), name: $("#studentName").value || "طالب جديد", phone: $("#studentPhone").value, payments: {} }); save("إضافة طالب"); renderApp(); };
       if ($("#printGroup")) $("#printGroup").onclick = () => { if (!can("income","print")) return; const g = selectedGroup(); if (g) printGroup(g); };
@@ -1692,12 +1923,16 @@
         const navLines = lines($("#setNav").value);
         ["dashboard","income","expenses","inventory","maintenance","search","users","trash","settings"].forEach((k,i)=> state.settings.nav[k] = navLines[i] || defaults.settings.nav[k]);
         state.settings.centralSync = true;
-        state.settings.cloudProvider = "local";
+        state.settings.cloudProvider = "api";
         state.settings.firebaseConfig = state.settings.firebaseConfig || "";
         state.settings.firebaseDocId = state.settings.firebaseDocId || "main";
-        state.settings.apiUrl = state.settings.apiUrl || "http://127.0.0.1:8799";
+        state.settings.apiUrl = defaults.settings.apiUrl;
+        state.settings.supabaseUrl = state.settings.supabaseUrl || defaults.settings.supabaseUrl;
+        state.settings.supabaseKey = state.settings.supabaseKey || defaults.settings.supabaseKey;
+        state.settings.supabaseTable = state.settings.supabaseTable || defaults.settings.supabaseTable;
+        state.settings.supabaseStateId = state.settings.supabaseStateId || defaults.settings.supabaseStateId;
         state.settings.wsUrl = "";
-        state.settings.apiToken = state.settings.apiToken || "plasma-local-token";
+        state.settings.apiToken = state.settings.apiToken || defaults.settings.apiToken || "plasma-local-token";
         state.settings.securityNote = $("#setSecurity").value.trim();
         state.settings.incomeColumns = lines($("#setIncome").value);
         state.settings.expenseFields = lines($("#setExpenses").value);
@@ -1781,6 +2016,7 @@
       state.notifications = mergeById(state.notifications || [], incoming.notifications || []);
       state.activity = mergeById(state.activity || [], incoming.activity || []);
       state.settings = { ...state.settings, ...(incoming.settings || {}), nav: { ...state.settings.nav, ...((incoming.settings || {}).nav || {}) } };
+      ensureAdminUser(state);
     }
     function hasUsefulData(data) {
       return !!(
